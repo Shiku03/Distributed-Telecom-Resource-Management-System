@@ -1,0 +1,11 @@
+[  0.00s] telemetry bus: in-memory (Kafka-semantics stand-in)
+[  0.03s] started: 3 node agents, DSM at ('127.0.0.1', 38753), NameNode at ('127.0.0.1', 39429), DataNodes dn0-dn2 (R=2)
+[  8.01s] INJECT: crash node edge-1
+[  9.06s] edge-1 suspected dead: no telemetry for > 1.5s
+[  9.06s] failover from edge-1: 7 sessions re-placed, 0 lost
+[ 14.01s] RECOVER: edge-1 restarted (empty)
+[ 14.07s] edge-1 telemetry resumed
+[ 16.02s] INJECT: crash DataNode dn1
+[ 18.00s] READ all snapshots after DN failure: {'snapshots_checked': 5, 'read_and_verified': 5, 'failed': [], 'replica_failovers': 2}
+[ 18.84s] snapshot 6 failed: store to ('127.0.0.1', 42817) failed: [Errno 111] Connection refused
+[ 24.02s] DFS status: {'alive': ['dn0', 'dn2'], 'dead': ['dn1'], 'chunks': 12, 'under_replicated': 0, 'repairs': 6}
