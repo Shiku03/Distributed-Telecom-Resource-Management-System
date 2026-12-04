@@ -1,0 +1,6 @@
+2026-12-04 01:11:52,792 [manager] manager: orchestrator pid 28694 on 127.0.0.1:8001 (placement=tier_aware)
+2026-12-04 01:11:53,216 [manager] raft: o2 -> candidate (term 1)
+2026-12-04 01:11:53,218 [manager] raft: o2 -> leader (term 1)
+2026-12-04 01:12:13,222 [manager] manager: site cloud-1 FAILED: no telemetry for 6.03 s
+2026-12-04 01:12:19,508 [manager] manager: site cloud-1 telemetry resumed
+2026-12-04 01:12:22,189 [manager] manager: orchestrator pid 28741 on 127.0.0.1:8001 (placement=tier_aware)

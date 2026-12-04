@@ -1,0 +1,21 @@
+{"t": 0.509, "event": "txn_begin", "txn": "T00001", "proto": "2pc", "sites": ["core-1", "edge-A"]}
+{"t": 0.509, "event": "txn_decided", "txn": "T00001", "decision": "COMMIT"}
+{"t": 3.049, "event": "txn_begin", "txn": "T00002", "proto": "2pc", "sites": ["edge-A", "edge-B"]}
+{"t": 3.049, "event": "txn_begin", "txn": "T00003", "proto": "2pc", "sites": ["edge-A", "edge-B"]}
+{"t": 3.511, "event": "txn_decided", "txn": "T00003", "decision": "ABORT"}
+{"t": 3.511, "event": "txn_decided", "txn": "T00002", "decision": "COMMIT"}
+{"t": 4.989, "event": "accepted", "sid": "S00001", "service": "vRAN-DU", "ingress": "edge-A", "site": "edge-A", "path": [], "latency_ms": 0.0, "log_index": 16}
+{"t": 4.989, "event": "accepted", "sid": "S00002", "service": "vRAN-DU", "ingress": "edge-B", "site": "edge-B", "path": [], "latency_ms": 0.0, "log_index": 17}
+{"t": 5.03, "event": "accepted", "sid": "S00003", "service": "Transcoder", "ingress": "edge-A", "site": "cloud-1", "path": ["edge-A<->core-1", "core-1<->cloud-1"], "latency_ms": 25.0, "log_index": 18}
+{"t": 5.03, "event": "accepted", "sid": "S00004", "service": "IoT-GW", "ingress": "edge-B", "site": "cloud-1", "path": ["edge-B<->core-1", "core-1<->cloud-1"], "latency_ms": 26.0, "log_index": 19}
+{"t": 5.03, "event": "accepted", "sid": "S00005", "service": "UPF", "ingress": "edge-A", "site": "core-1", "path": ["edge-A<->core-1"], "latency_ms": 5.0, "log_index": 20}
+{"t": 5.03, "event": "accepted", "sid": "S00006", "service": "IMS-CSCF", "ingress": "edge-B", "site": "cloud-1", "path": ["edge-B<->core-1", "core-1<->cloud-1"], "latency_ms": 26.0, "log_index": 21}
+{"t": 5.03, "event": "accepted", "sid": "S00007", "service": "Transcoder", "ingress": "edge-A", "site": "cloud-1", "path": ["edge-A<->core-1", "core-1<->cloud-1"], "latency_ms": 25.0, "log_index": 22}
+{"t": 5.03, "event": "accepted", "sid": "S00008", "service": "IoT-GW", "ingress": "edge-B", "site": "cloud-1", "path": ["edge-B<->core-1", "core-1<->cloud-1"], "latency_ms": 26.0, "log_index": 23}
+{"t": 5.03, "event": "accepted", "sid": "S00009", "service": "UPF", "ingress": "edge-A", "site": "edge-A", "path": [], "latency_ms": 0.0, "log_index": 24}
+{"t": 5.03, "event": "accepted", "sid": "S00010", "service": "IMS-CSCF", "ingress": "edge-B", "site": "cloud-1", "path": ["edge-B<->core-1", "core-1<->cloud-1"], "latency_ms": 26.0, "log_index": 25}
+{"t": 5.03, "event": "accepted", "sid": "S00011", "service": "Transcoder", "ingress": "edge-A", "site": "cloud-1", "path": ["edge-A<->core-1", "core-1<->cloud-1"], "latency_ms": 25.0, "log_index": 26}
+{"t": 5.03, "event": "accepted", "sid": "S00012", "service": "IoT-GW", "ingress": "edge-B", "site": "cloud-1", "path": ["edge-B<->core-1", "core-1<->cloud-1"], "latency_ms": 26.0, "log_index": 27}
+{"t": 23.834, "event": "became_leader", "term": 2}
+{"t": 23.834, "event": "alias_registered", "term": 2, "ok": true}
+{"t": 23.968, "event": "accepted", "sid": "S00013", "service": "IoT-GW", "ingress": "edge-B", "site": "cloud-1", "path": ["edge-B<->core-1", "core-1<->cloud-1"], "latency_ms": 26.0, "log_index": 29}

@@ -1,0 +1,2 @@
+2026-12-03 22:24:32,107 [edge-B] site: site pid 726, worker pids [729, 730]
+2026-12-03 22:24:36,943 [edge-B] site: instance S00002 (vRAN-DU) running, cpu=1500, traffic-driven

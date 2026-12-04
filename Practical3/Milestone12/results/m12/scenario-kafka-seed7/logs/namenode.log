@@ -1,0 +1,12 @@
+2026-12-04 01:07:16,204 [namenode] dfs: namenode pid 28129 on 127.0.0.1:8050, R=2
+2026-12-04 01:07:16,213 [namenode] dfs: datanode_registered {'dn': 'dn-2'}
+2026-12-04 01:07:16,215 [namenode] dfs: datanode_registered {'dn': 'dn-3'}
+2026-12-04 01:07:16,224 [namenode] dfs: datanode_registered {'dn': 'dn-1'}
+2026-12-04 01:07:45,759 [namenode] dfs: datanode_dead {'dn': 'dn-1', 'silent_s': 3.45}
+2026-12-04 01:07:45,761 [namenode] dfs: chunk_repaired {'chunk': '8e9882c5', 'src': 'dn-2', 'dst': 'dn-3'}
+2026-12-04 01:07:45,763 [namenode] dfs: chunk_repaired {'chunk': '12a31238', 'src': 'dn-3', 'dst': 'dn-2'}
+2026-12-04 01:07:45,765 [namenode] dfs: chunk_repaired {'chunk': '949a39c5', 'src': 'dn-2', 'dst': 'dn-3'}
+2026-12-04 01:07:45,766 [namenode] dfs: chunk_repaired {'chunk': 'b8edecc6', 'src': 'dn-3', 'dst': 'dn-2'}
+2026-12-04 01:07:45,768 [namenode] dfs: chunk_repaired {'chunk': '3543f664', 'src': 'dn-2', 'dst': 'dn-3'}
+2026-12-04 01:07:45,770 [namenode] dfs: chunk_repaired {'chunk': 'f27fd726', 'src': 'dn-3', 'dst': 'dn-2'}
+2026-12-04 01:07:45,874 [namenode] dfs: datanode_rejoined {'dn': 'dn-1'}

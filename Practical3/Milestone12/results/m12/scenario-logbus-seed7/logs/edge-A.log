@@ -1,0 +1,3 @@
+2026-12-04 01:09:22,826 [edge-A] site: site pid 28414, worker pids [28419, 28420]
+2026-12-04 01:09:27,985 [edge-A] site: instance S00001 (vRAN-DU) running, cpu=1500, traffic-driven
+2026-12-04 01:09:28,006 [edge-A] site: instance S00009 (UPF) running, cpu=1000, traffic-driven

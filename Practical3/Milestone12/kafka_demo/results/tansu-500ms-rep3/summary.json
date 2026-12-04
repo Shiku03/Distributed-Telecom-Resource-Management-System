@@ -1,0 +1,299 @@
+{
+ "bootstrap": "127.0.0.1:29092",
+ "interval_ms": 500.0,
+ "miss_k": 3,
+ "victim": "cloud-1",
+ "telemetry_records_consumed": 161,
+ "telemetry_delay_ms": {
+  "mean": 35.66,
+  "p50": 33.16,
+  "p95": 91.35,
+  "max": 115.33
+ },
+ "detection_after_crash_s": 1.32,
+ "sessions_on_victim": 5,
+ "sessions_restored": 5,
+ "detect_to_restored_s_mean": 0.512,
+ "crash_to_restored_s_mean": 1.833,
+ "crash_to_restored_s_max": 1.854,
+ "restored": [
+  {
+   "sid": "S12",
+   "service": "IMS-CSCF",
+   "dst": "edge-A",
+   "t_wall": 1796335188.5440001,
+   "detect_to_restored_s": 0.426,
+   "last_record_to_restored_s": 1.954
+  },
+  {
+   "sid": "S09",
+   "service": "Transcoder",
+   "dst": "core-1",
+   "t_wall": 1796335188.6517727,
+   "detect_to_restored_s": 0.534,
+   "last_record_to_restored_s": 2.062
+  },
+  {
+   "sid": "S10",
+   "service": "Transcoder",
+   "dst": "core-1",
+   "t_wall": 1796335188.6517727,
+   "detect_to_restored_s": 0.534,
+   "last_record_to_restored_s": 2.062
+  },
+  {
+   "sid": "S08",
+   "service": "IMS-CSCF",
+   "dst": "core-1",
+   "t_wall": 1796335188.6517727,
+   "detect_to_restored_s": 0.534,
+   "last_record_to_restored_s": 2.062
+  },
+  {
+   "sid": "S11",
+   "service": "IoT-GW",
+   "dst": "core-1",
+   "t_wall": 1796335188.6517727,
+   "detect_to_restored_s": 0.534,
+   "last_record_to_restored_s": 2.062
+  }
+ ],
+ "consumer_lag_at_end": {
+  "telecom.node.telemetry[0]": 0,
+  "telecom.node.telemetry[1]": 0,
+  "telecom.node.telemetry[2]": 0
+ },
+ "audit": {
+  "replay_s": 0.135,
+  "telemetry_records": 161,
+  "control_events": 7,
+  "per_site": {
+   "edge-A": {
+    "records": 45,
+    "partition": 0,
+    "incarnations": 1,
+    "span_s": 22.1
+   },
+   "core-1": {
+    "records": 45,
+    "partition": 0,
+    "incarnations": 1,
+    "span_s": 22.1
+   },
+   "cloud-1": {
+    "records": 26,
+    "partition": 1,
+    "incarnations": 2,
+    "span_s": 22.4
+   },
+   "edge-B": {
+    "records": 45,
+    "partition": 0,
+    "incarnations": 1,
+    "span_s": 22.1
+   }
+  },
+  "control_log": [
+   {
+    "partition": 1,
+    "offset": 0,
+    "key": "cloud-1",
+    "type": "SITE_FAILED",
+    "site": "cloud-1"
+   },
+   {
+    "partition": 0,
+    "offset": 0,
+    "key": "core-1",
+    "type": "MOVE",
+    "sid": "S09",
+    "service": "Transcoder",
+    "src": "cloud-1",
+    "dst": "core-1"
+   },
+   {
+    "partition": 0,
+    "offset": 1,
+    "key": "core-1",
+    "type": "MOVE",
+    "sid": "S10",
+    "service": "Transcoder",
+    "src": "cloud-1",
+    "dst": "core-1"
+   },
+   {
+    "partition": 0,
+    "offset": 2,
+    "key": "core-1",
+    "type": "MOVE",
+    "sid": "S08",
+    "service": "IMS-CSCF",
+    "src": "cloud-1",
+    "dst": "core-1"
+   },
+   {
+    "partition": 0,
+    "offset": 3,
+    "key": "edge-A",
+    "type": "MOVE",
+    "sid": "S12",
+    "service": "IMS-CSCF",
+    "src": "cloud-1",
+    "dst": "edge-A"
+   },
+   {
+    "partition": 0,
+    "offset": 4,
+    "key": "core-1",
+    "type": "MOVE",
+    "sid": "S11",
+    "service": "IoT-GW",
+    "src": "cloud-1",
+    "dst": "core-1"
+   },
+   {
+    "partition": 1,
+    "offset": 1,
+    "key": "cloud-1",
+    "type": "SITE_RECOVERED",
+    "site": "cloud-1"
+   }
+  ],
+  "placement_from_log": {
+   "edge-A": [
+    "S01",
+    "S02",
+    "S12"
+   ],
+   "edge-B": [
+    "S03",
+    "S04"
+   ],
+   "core-1": [
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11"
+   ],
+   "cloud-1": []
+  },
+  "log_matches_last_telemetry": {
+   "edge-A": true,
+   "edge-B": true,
+   "core-1": true,
+   "cloud-1": true
+  }
+ },
+ "events": [
+  {
+   "t": 2.398,
+   "event": "first telemetry from edge-A (edge) on partition 0: 2 sessions"
+  },
+  {
+   "t": 2.454,
+   "event": "first telemetry from core-1 (core) on partition 0: 3 sessions"
+  },
+  {
+   "t": 2.507,
+   "event": "first telemetry from cloud-1 (cloud) on partition 1: 5 sessions"
+  },
+  {
+   "t": 2.507,
+   "event": "first telemetry from edge-B (edge) on partition 0: 2 sessions"
+  },
+  {
+   "t": 11.972,
+   "event": "DETECTED: no telemetry from cloud-1 for 1.53 s (> 3 x 500 ms) -> site FAILED; its 5 sessions from its last telemetry: ['S08', 'S09', 'S10', 'S11', 'S12']",
+   "site": "cloud-1",
+   "silent_s": 1.528
+  },
+  {
+   "t": 11.982,
+   "event": "MOVE S09 (Transcoder, 3000 mc) cloud-1 -> core-1 [control partition 0 offset 0]",
+   "sid": "S09",
+   "dst": "core-1"
+  },
+  {
+   "t": 11.984,
+   "event": "MOVE S10 (Transcoder, 3000 mc) cloud-1 -> core-1 [control partition 0 offset 1]",
+   "sid": "S10",
+   "dst": "core-1"
+  },
+  {
+   "t": 11.985,
+   "event": "MOVE S08 (IMS-CSCF, 1000 mc) cloud-1 -> core-1 [control partition 0 offset 2]",
+   "sid": "S08",
+   "dst": "core-1"
+  },
+  {
+   "t": 11.986,
+   "event": "MOVE S12 (IMS-CSCF, 1000 mc) cloud-1 -> edge-A [control partition 0 offset 3]",
+   "sid": "S12",
+   "dst": "edge-A"
+  },
+  {
+   "t": 11.987,
+   "event": "MOVE S11 (IoT-GW, 500 mc) cloud-1 -> core-1 [control partition 0 offset 4]",
+   "sid": "S11",
+   "dst": "core-1"
+  },
+  {
+   "t": 12.398,
+   "event": "S12 running on edge-A: restored 0.43 s after detection (confirmed by edge-A's own telemetry)",
+   "sid": "S12",
+   "service": "IMS-CSCF",
+   "dst": "edge-A",
+   "t_wall": 1796335188.5440001,
+   "detect_to_restored_s": 0.426,
+   "last_record_to_restored_s": 1.954
+  },
+  {
+   "t": 12.506,
+   "event": "S09 running on core-1: restored 0.53 s after detection (confirmed by core-1's own telemetry)",
+   "sid": "S09",
+   "service": "Transcoder",
+   "dst": "core-1",
+   "t_wall": 1796335188.6517727,
+   "detect_to_restored_s": 0.534,
+   "last_record_to_restored_s": 2.062
+  },
+  {
+   "t": 12.506,
+   "event": "S10 running on core-1: restored 0.53 s after detection (confirmed by core-1's own telemetry)",
+   "sid": "S10",
+   "service": "Transcoder",
+   "dst": "core-1",
+   "t_wall": 1796335188.6517727,
+   "detect_to_restored_s": 0.534,
+   "last_record_to_restored_s": 2.062
+  },
+  {
+   "t": 12.506,
+   "event": "S08 running on core-1: restored 0.53 s after detection (confirmed by core-1's own telemetry)",
+   "sid": "S08",
+   "service": "IMS-CSCF",
+   "dst": "core-1",
+   "t_wall": 1796335188.6517727,
+   "detect_to_restored_s": 0.534,
+   "last_record_to_restored_s": 2.062
+  },
+  {
+   "t": 12.506,
+   "event": "S11 running on core-1: restored 0.53 s after detection (confirmed by core-1's own telemetry)",
+   "sid": "S11",
+   "service": "IoT-GW",
+   "dst": "core-1",
+   "t_wall": 1796335188.6517727,
+   "detect_to_restored_s": 0.534,
+   "last_record_to_restored_s": 2.062
+  },
+  {
+   "t": 20.849,
+   "event": "cloud-1 is back (new incarnation, telemetry resumed); hosting []",
+   "site": "cloud-1"
+  }
+ ]
+}

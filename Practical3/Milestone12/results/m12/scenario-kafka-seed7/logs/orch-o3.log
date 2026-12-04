@@ -1,0 +1,54 @@
+2026-12-04 01:07:16,309 [manager] manager: orchestrator pid 28135 on 127.0.0.1:8002 (placement=tier_aware)
+2026-12-04 01:07:16,863 [manager] kafka.net.manager: Attempting bootstrap to bootstrap-0 at 127.0.0.1:29092 (rack None)
+2026-12-04 01:07:16,863 [manager] kafka.net.manager: Initializing connection for node_id bootstrap-0 at 127.0.0.1:29092 (rack=None)
+2026-12-04 01:07:16,890 [manager] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-46912]>: connected to <socket.socket fd=13, family=2, type=1, proto=6, laddr=('127.0.0.1', 46912), raddr=('127.0.0.1', 29092)>
+2026-12-04 01:07:16,895 [manager] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 host=[127.0.0.1:29092<-46912] broker_version=unknown (initializing)>: Broker version identified as 3.9
+2026-12-04 01:07:16,895 [manager] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 host=[127.0.0.1:29092<-46912] broker_version=(3, 9) (connected)>: Connected
+2026-12-04 01:07:16,917 [manager] kafka.cluster: Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 0)
+2026-12-04 01:07:16,917 [manager] kafka.net.manager: Bootstrap complete: ClusterMetadata(brokers: 1, topics: 1, coordinators: 0)
+2026-12-04 01:07:16,917 [manager] kafka.net.manager: Closing bootstrap connection bootstrap-0
+2026-12-04 01:07:16,917 [manager] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-46912]>: Closing transport
+2026-12-04 01:07:16,917 [manager] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 broker_version=(3, 9) (disconnected)>: Connection closed
+2026-12-04 01:07:16,917 [manager] kafka.cluster: Starting metadata refresh loop
+2026-12-04 01:07:16,917 [manager] kafka.producer.kafka: <KafkaProducer client_id=kafka-python-producer-1 transactional_id=None>: Idempotence will be disabled because user-provided config conflicts with idempotent defaults: acks=1
+2026-12-04 01:07:16,922 [manager] kafka.net.selector: IO loop starting (client_id=kafka-python-3.0.13)
+2026-12-04 01:07:16,922 [manager] kafka.net.manager: Attempting bootstrap to bootstrap-0 at 127.0.0.1:29092 (rack None)
+2026-12-04 01:07:16,922 [manager] kafka.net.manager: Initializing connection for node_id bootstrap-0 at 127.0.0.1:29092 (rack=None)
+2026-12-04 01:07:16,923 [manager] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-46954]>: connected to <socket.socket fd=16, family=2, type=1, proto=6, laddr=('127.0.0.1', 46954), raddr=('127.0.0.1', 29092)>
+2026-12-04 01:07:16,924 [manager] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 host=[127.0.0.1:29092<-46954] broker_version=unknown (initializing)>: Broker version identified as 3.9
+2026-12-04 01:07:16,925 [manager] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 host=[127.0.0.1:29092<-46954] broker_version=(3, 9) (connected)>: Connected
+2026-12-04 01:07:16,928 [manager] kafka.cluster: Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 0)
+2026-12-04 01:07:16,928 [manager] kafka.net.manager: Bootstrap complete: ClusterMetadata(brokers: 1, topics: 1, coordinators: 0)
+2026-12-04 01:07:16,928 [manager] kafka.net.manager: Closing bootstrap connection bootstrap-0
+2026-12-04 01:07:16,928 [manager] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-46954]>: Closing transport
+2026-12-04 01:07:16,929 [manager] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 broker_version=(3, 9) (disconnected)>: Connection closed
+2026-12-04 01:07:16,929 [manager] kafka.cluster: Starting metadata refresh loop
+2026-12-04 01:07:16,929 [manager] kafka.consumer.subscription_state: Updating subscribed topics to: ('telecom.node.telemetry',)
+2026-12-04 01:07:16,929 [manager] kafka.net.manager: Initializing connection for node_id 111 at 127.0.0.1:29092 (rack=None)
+2026-12-04 01:07:16,930 [manager] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-46960]>: connected to <socket.socket fd=16, family=2, type=1, proto=6, laddr=('127.0.0.1', 46960), raddr=('127.0.0.1', 29092)>
+2026-12-04 01:07:16,934 [manager] kafka.net.connection: <KafkaConnection node_id=111 host=[127.0.0.1:29092<-46960] broker_version=(3, 9) (connected)>: Connected
+2026-12-04 01:07:16,937 [manager] kafka.cluster: Coordinator for GROUP/orch-o3-28135-1796335636 is MetadataResponseBroker(node_id='coordinator-111', host='127.0.0.1', port=29092, rack=None)
+2026-12-04 01:07:16,937 [manager] kafka.coordinator: Discovered coordinator coordinator-111 for group orch-o3-28135-1796335636
+2026-12-04 01:07:16,937 [manager] kafka.net.manager: Initializing connection for node_id coordinator-111 at 127.0.0.1:29092 (rack=None)
+2026-12-04 01:07:16,944 [manager] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-46968]>: connected to <socket.socket fd=17, family=2, type=1, proto=6, laddr=('127.0.0.1', 46968), raddr=('127.0.0.1', 29092)>
+2026-12-04 01:07:16,948 [manager] kafka.coordinator.consumer: Revoking previously assigned partitions set() for group orch-o3-28135-1796335636
+2026-12-04 01:07:16,948 [manager] kafka.coordinator: (Re-)joining group orch-o3-28135-1796335636
+2026-12-04 01:07:16,951 [manager] kafka.net.connection: <KafkaConnection node_id=coordinator-111 host=[127.0.0.1:29092<-46968] broker_version=(3, 9) (connected)>: Connected
+2026-12-04 01:07:16,953 [manager] kafka.coordinator: Received member id kafka-python-3.0.13-0431ddce-49b8-416f-baa7-c7769062073a for group orch-o3-28135-1796335636; will retry join-group
+2026-12-04 01:07:16,953 [manager] kafka.coordinator: (Re-)joining group orch-o3-28135-1796335636
+2026-12-04 01:07:16,956 [manager] kafka.coordinator: Successfully joined group orch-o3-28135-1796335636 <Generation 0 (member_id: kafka-python-3.0.13-0431ddce-49b8-416f-baa7-c7769062073a, protocol: range)>
+2026-12-04 01:07:16,956 [manager] kafka.coordinator: Elected group leader -- performing partition assignments using range
+2026-12-04 01:07:16,962 [manager] kafka.consumer.subscription_state: Updated partition assignment: [TopicPartition(topic='telecom.node.telemetry', partition=0), TopicPartition(topic='telecom.node.telemetry', partition=1), TopicPartition(topic='telecom.node.telemetry', partition=2)]
+2026-12-04 01:07:16,963 [manager] kafka.coordinator.consumer: Setting newly assigned partitions {TopicPartition(topic='telecom.node.telemetry', partition=1), TopicPartition(topic='telecom.node.telemetry', partition=2), TopicPartition(topic='telecom.node.telemetry', partition=0)} for group orch-o3-28135-1796335636
+2026-12-04 01:07:16,979 [manager] kafka.consumer.fetcher: Resetting offset for partition TopicPartition(topic='telecom.node.telemetry', partition=1) to offset 57.
+2026-12-04 01:07:16,979 [manager] kafka.consumer.fetcher: Resetting offset for partition TopicPartition(topic='telecom.node.telemetry', partition=2) to offset 0.
+2026-12-04 01:07:16,979 [manager] kafka.consumer.fetcher: Resetting offset for partition TopicPartition(topic='telecom.node.telemetry', partition=0) to offset 205.
+2026-12-04 01:07:17,048 [manager] kafka.cluster: Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-04 01:07:17,060 [manager] kafka.coordinator.consumer: Revoking previously assigned partitions {TopicPartition(topic='telecom.node.telemetry', partition=1), TopicPartition(topic='telecom.node.telemetry', partition=2), TopicPartition(topic='telecom.node.telemetry', partition=0)} for group orch-o3-28135-1796335636
+2026-12-04 01:07:17,060 [manager] kafka.coordinator: (Re-)joining group orch-o3-28135-1796335636
+2026-12-04 01:07:17,065 [manager] kafka.coordinator: Successfully joined group orch-o3-28135-1796335636 <Generation 0 (member_id: kafka-python-3.0.13-0431ddce-49b8-416f-baa7-c7769062073a, protocol: range)>
+2026-12-04 01:07:17,065 [manager] kafka.coordinator: Elected group leader -- performing partition assignments using range
+2026-12-04 01:07:17,068 [manager] kafka.consumer.subscription_state: Updated partition assignment: [TopicPartition(topic='telecom.node.telemetry', partition=0), TopicPartition(topic='telecom.node.telemetry', partition=1), TopicPartition(topic='telecom.node.telemetry', partition=2)]
+2026-12-04 01:07:17,068 [manager] kafka.coordinator.consumer: Setting newly assigned partitions {TopicPartition(topic='telecom.node.telemetry', partition=1), TopicPartition(topic='telecom.node.telemetry', partition=2), TopicPartition(topic='telecom.node.telemetry', partition=0)} for group orch-o3-28135-1796335636
+2026-12-04 01:07:17,178 [manager] kafka.cluster: Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 1)
+2026-12-04 01:07:53,035 [manager] kafka.cluster: Stopping metadata refresh loop

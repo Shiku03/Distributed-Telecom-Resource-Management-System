@@ -1,0 +1,21 @@
+2026-12-04 01:07:16,697 [edge-B] site: site pid 28139, worker pids [28150, 28154]
+2026-12-04 01:07:17,139 [edge-B] kafka.net.manager: Attempting bootstrap to bootstrap-0 at 127.0.0.1:29092 (rack None)
+2026-12-04 01:07:17,139 [edge-B] kafka.net.manager: Initializing connection for node_id bootstrap-0 at 127.0.0.1:29092 (rack=None)
+2026-12-04 01:07:17,141 [edge-B] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-47000]>: connected to <socket.socket fd=21, family=2, type=1, proto=6, laddr=('127.0.0.1', 47000), raddr=('127.0.0.1', 29092)>
+2026-12-04 01:07:17,145 [edge-B] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 host=[127.0.0.1:29092<-47000] broker_version=unknown (initializing)>: Broker version identified as 3.9
+2026-12-04 01:07:17,146 [edge-B] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 host=[127.0.0.1:29092<-47000] broker_version=(3, 9) (connected)>: Connected
+2026-12-04 01:07:17,152 [edge-B] kafka.cluster: Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 0)
+2026-12-04 01:07:17,153 [edge-B] kafka.net.manager: Bootstrap complete: ClusterMetadata(brokers: 1, topics: 1, coordinators: 0)
+2026-12-04 01:07:17,153 [edge-B] kafka.net.manager: Closing bootstrap connection bootstrap-0
+2026-12-04 01:07:17,153 [edge-B] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-47000]>: Closing transport
+2026-12-04 01:07:17,155 [edge-B] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 broker_version=(3, 9) (disconnected)>: Connection closed
+2026-12-04 01:07:17,155 [edge-B] kafka.cluster: Starting metadata refresh loop
+2026-12-04 01:07:17,155 [edge-B] kafka.producer.kafka: <KafkaProducer client_id=kafka-python-producer-1 transactional_id=None>: Idempotence will be disabled because user-provided config conflicts with idempotent defaults: acks=1
+2026-12-04 01:07:17,657 [edge-B] kafka.net.manager: Initializing connection for node_id 111 at 127.0.0.1:29092 (rack=None)
+2026-12-04 01:07:17,657 [edge-B] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-47030]>: connected to <socket.socket fd=21, family=2, type=1, proto=6, laddr=('127.0.0.1', 47030), raddr=('127.0.0.1', 29092)>
+2026-12-04 01:07:17,669 [edge-B] kafka.net.connection: <KafkaConnection node_id=111 host=[127.0.0.1:29092<-47030] broker_version=(3, 9) (connected)>: Connected
+2026-12-04 01:07:22,339 [edge-B] site: instance S00002 (vRAN-DU) running, cpu=1500, traffic-driven
+2026-12-04 01:07:31,739 [edge-B] site: instance S00003 (Transcoder) running, cpu=2000, traffic-driven
+2026-12-04 01:07:53,030 [edge-B] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-47030]>: Closing transport
+2026-12-04 01:07:53,031 [edge-B] kafka.net.connection: <KafkaConnection node_id=111 broker_version=(3, 9) (disconnected)>: Connection closed
+2026-12-04 01:07:53,031 [edge-B] kafka.cluster: Stopping metadata refresh loop

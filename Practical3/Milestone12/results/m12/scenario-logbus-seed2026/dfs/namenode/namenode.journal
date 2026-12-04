@@ -1,0 +1,17 @@
+{"op":"commit","path":"/telerm/snapshots/alloc-t001-o2-00001.json","chunks":[{"id":"14e9a879985f47f78c3a1ffa1ffaab99","size":143,"replicas":["dn-1","dn-2"]}]}
+{"op":"commit","path":"/telerm/snapshots/alloc-t001-o2-00002.json","chunks":[{"id":"22fc098be7f34e3da3ae56aa63204834","size":1644,"replicas":["dn-1","dn-3"]}]}
+{"op":"commit","path":"/telerm/snapshots/alloc-t001-o2-00003.json","chunks":[{"id":"363b48fc26034653b2bd55e5c52c3045","size":1645,"replicas":["dn-2","dn-3"]}]}
+{"op":"commit","path":"/telerm/snapshots/alloc-t001-o2-00004.json","chunks":[{"id":"8b641dabe34248bbb4550b4e2f90ef93","size":1645,"replicas":["dn-1","dn-2"]}]}
+{"op":"commit","path":"/telerm/snapshots/alloc-t001-o2-00005.json","chunks":[{"id":"3b445ee7ce964ef986d6a9056b40eac8","size":1646,"replicas":["dn-1","dn-3"]}]}
+{"op":"commit","path":"/telerm/snapshots/alloc-t001-o2-00006.json","chunks":[{"id":"238d02a651f04df392d3b9d50f7f4e1a","size":1646,"replicas":["dn-2","dn-3"]}]}
+{"op":"commit","path":"/telerm/snapshots/alloc-t001-o2-00007.json","chunks":[{"id":"30fd97289f954a968add91e930d74a33","size":1636,"replicas":["dn-1","dn-2"]}]}
+{"op":"commit","path":"/telerm/snapshots/alloc-t002-o3-00001.json","chunks":[{"id":"103cd9b12b0b4bc6a80ea4e05d3d5303","size":1759,"replicas":["dn-1","dn-3"]}]}
+{"op":"commit","path":"/telerm/snapshots/alloc-t002-o3-00002.json","chunks":[{"id":"9a5de957ef334c2da1533563cf2f2052","size":1760,"replicas":["dn-2","dn-3"]}]}
+{"op":"replica","chunk":"14e9a879985f47f78c3a1ffa1ffaab99","dn":"dn-3"}
+{"op":"replica","chunk":"22fc098be7f34e3da3ae56aa63204834","dn":"dn-2"}
+{"op":"replica","chunk":"8b641dabe34248bbb4550b4e2f90ef93","dn":"dn-3"}
+{"op":"replica","chunk":"3b445ee7ce964ef986d6a9056b40eac8","dn":"dn-2"}
+{"op":"replica","chunk":"30fd97289f954a968add91e930d74a33","dn":"dn-3"}
+{"op":"replica","chunk":"103cd9b12b0b4bc6a80ea4e05d3d5303","dn":"dn-2"}
+{"op":"commit","path":"/telerm/snapshots/alloc-t002-o3-00003.json","chunks":[{"id":"aac3adcdf97a4a9aa9f4766ef94f96e2","size":1760,"replicas":["dn-1","dn-2"]}]}
+{"op":"commit","path":"/telerm/snapshots/alloc-t002-o3-00004.json","chunks":[{"id":"fedddc2a1fc44fc29f852fa35331056d","size":1760,"replicas":["dn-1","dn-3"]}]}

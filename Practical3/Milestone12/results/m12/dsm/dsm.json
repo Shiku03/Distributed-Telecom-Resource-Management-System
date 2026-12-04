@@ -1,0 +1,200 @@
+[
+ {
+  "mode": "naive",
+  "clients": 2,
+  "rep": 0,
+  "expected": 200,
+  "final": 100,
+  "lost": 100,
+  "rpcs_per_increment": 2.0,
+  "ms_per_increment": 0.405,
+  "conflicts": 0
+ },
+ {
+  "mode": "naive",
+  "clients": 2,
+  "rep": 1,
+  "expected": 200,
+  "final": 100,
+  "lost": 100,
+  "rpcs_per_increment": 2.0,
+  "ms_per_increment": 0.372,
+  "conflicts": 0
+ },
+ {
+  "mode": "naive",
+  "clients": 2,
+  "rep": 2,
+  "expected": 200,
+  "final": 100,
+  "lost": 100,
+  "rpcs_per_increment": 2.0,
+  "ms_per_increment": 0.358,
+  "conflicts": 0
+ },
+ {
+  "mode": "naive",
+  "clients": 4,
+  "rep": 0,
+  "expected": 400,
+  "final": 100,
+  "lost": 300,
+  "rpcs_per_increment": 2.0,
+  "ms_per_increment": 0.293,
+  "conflicts": 0
+ },
+ {
+  "mode": "naive",
+  "clients": 4,
+  "rep": 1,
+  "expected": 400,
+  "final": 100,
+  "lost": 300,
+  "rpcs_per_increment": 2.0,
+  "ms_per_increment": 0.303,
+  "conflicts": 0
+ },
+ {
+  "mode": "naive",
+  "clients": 4,
+  "rep": 2,
+  "expected": 400,
+  "final": 100,
+  "lost": 300,
+  "rpcs_per_increment": 2.0,
+  "ms_per_increment": 0.457,
+  "conflicts": 0
+ },
+ {
+  "mode": "naive",
+  "clients": 8,
+  "rep": 0,
+  "expected": 800,
+  "final": 100,
+  "lost": 700,
+  "rpcs_per_increment": 2.0,
+  "ms_per_increment": 0.402,
+  "conflicts": 0
+ },
+ {
+  "mode": "naive",
+  "clients": 8,
+  "rep": 1,
+  "expected": 800,
+  "final": 100,
+  "lost": 700,
+  "rpcs_per_increment": 2.0,
+  "ms_per_increment": 0.323,
+  "conflicts": 0
+ },
+ {
+  "mode": "naive",
+  "clients": 8,
+  "rep": 2,
+  "expected": 800,
+  "final": 100,
+  "lost": 700,
+  "rpcs_per_increment": 2.0,
+  "ms_per_increment": 0.291,
+  "conflicts": 0
+ },
+ {
+  "mode": "cas",
+  "clients": 2,
+  "rep": 0,
+  "expected": 200,
+  "final": 200,
+  "lost": 0,
+  "rpcs_per_increment": 3.0,
+  "ms_per_increment": 0.712,
+  "conflicts": 100
+ },
+ {
+  "mode": "cas",
+  "clients": 2,
+  "rep": 1,
+  "expected": 200,
+  "final": 200,
+  "lost": 0,
+  "rpcs_per_increment": 3.0,
+  "ms_per_increment": 0.607,
+  "conflicts": 100
+ },
+ {
+  "mode": "cas",
+  "clients": 2,
+  "rep": 2,
+  "expected": 200,
+  "final": 200,
+  "lost": 0,
+  "rpcs_per_increment": 3.0,
+  "ms_per_increment": 0.608,
+  "conflicts": 100
+ },
+ {
+  "mode": "cas",
+  "clients": 4,
+  "rep": 0,
+  "expected": 400,
+  "final": 400,
+  "lost": 0,
+  "rpcs_per_increment": 5.0,
+  "ms_per_increment": 1.031,
+  "conflicts": 600
+ },
+ {
+  "mode": "cas",
+  "clients": 4,
+  "rep": 1,
+  "expected": 400,
+  "final": 400,
+  "lost": 0,
+  "rpcs_per_increment": 5.0,
+  "ms_per_increment": 0.91,
+  "conflicts": 600
+ },
+ {
+  "mode": "cas",
+  "clients": 4,
+  "rep": 2,
+  "expected": 400,
+  "final": 400,
+  "lost": 0,
+  "rpcs_per_increment": 5.0,
+  "ms_per_increment": 0.876,
+  "conflicts": 600
+ },
+ {
+  "mode": "cas",
+  "clients": 8,
+  "rep": 0,
+  "expected": 800,
+  "final": 800,
+  "lost": 0,
+  "rpcs_per_increment": 9.0,
+  "ms_per_increment": 1.389,
+  "conflicts": 2800
+ },
+ {
+  "mode": "cas",
+  "clients": 8,
+  "rep": 1,
+  "expected": 800,
+  "final": 800,
+  "lost": 0,
+  "rpcs_per_increment": 9.0,
+  "ms_per_increment": 1.604,
+  "conflicts": 2800
+ },
+ {
+  "mode": "cas",
+  "clients": 8,
+  "rep": 2,
+  "expected": 800,
+  "final": 800,
+  "lost": 0,
+  "rpcs_per_increment": 9.0,
+  "ms_per_increment": 1.523,
+  "conflicts": 2800
+ }
+]

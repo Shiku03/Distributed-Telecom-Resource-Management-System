@@ -1,0 +1,2 @@
+2026-12-03 22:25:49,141 [core-1] site: site pid 922, worker pids [932, 933, 934, 935]
+2026-12-03 22:25:53,806 [core-1] site: instance S00005 (UPF) running, cpu=1000, traffic-driven

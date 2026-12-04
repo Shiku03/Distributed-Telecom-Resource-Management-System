@@ -1,0 +1,8 @@
+2026-12-04 01:11:13,231 [manager] manager: orchestrator pid 28624 on 127.0.0.1:8001 (placement=tier_aware)
+2026-12-04 01:11:13,523 [manager] raft: o2 -> candidate (term 1)
+2026-12-04 01:11:13,525 [manager] raft: o2 -> leader (term 1)
+2026-12-04 01:11:29,633 [manager] manager: site cloud-1 FAILED: no telemetry for 3.09 s
+2026-12-04 01:11:34,907 [manager] manager: site cloud-1 telemetry resumed
+2026-12-04 01:11:34,965 [manager] asyncio: Task was destroyed but it is pending!
+task: <Task pending name='Task-19' coro=<Channel._read_loop() done, defined at /home/claude/shiku03/distributed-telecom-resource-management-system/Milestone12/telerm/protocol.py:135> wait_for=<Future pending cb=[Task.task_wakeup()]>>
+2026-12-04 01:11:37,655 [manager] manager: orchestrator pid 28671 on 127.0.0.1:8001 (placement=tier_aware)

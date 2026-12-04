@@ -1,0 +1,24 @@
+2026-12-04 01:10:36,326 [registry] registry: registry pid 28545 on 127.0.0.1:8010
+2026-12-04 01:10:36,841 [registry] registry: service telemetry registered at 127.0.0.1:8020
+2026-12-04 01:10:36,862 [registry] registry: datanode dn-1 registered at 127.0.0.1:8051
+2026-12-04 01:10:36,885 [registry] registry: datanode dn-2 registered at 127.0.0.1:8052
+2026-12-04 01:10:36,900 [registry] registry: service bus registered at 127.0.0.1:8040
+2026-12-04 01:10:36,924 [registry] registry: service namenode registered at 127.0.0.1:8050
+2026-12-04 01:10:36,932 [registry] registry: service statestore registered at 127.0.0.1:8030
+2026-12-04 01:10:36,944 [registry] registry: datanode dn-3 registered at 127.0.0.1:8053
+2026-12-04 01:10:36,984 [registry] registry: gateway gw-A registered at 127.0.0.1:8201
+2026-12-04 01:10:36,988 [registry] registry: gateway gw-B registered at 127.0.0.1:8202
+2026-12-04 01:10:36,996 [registry] registry: service orch-o1 registered at 127.0.0.1:8000
+2026-12-04 01:10:37,053 [registry] registry: service orch-o3 registered at 127.0.0.1:8002
+2026-12-04 01:10:37,057 [registry] registry: service orch-o2 registered at 127.0.0.1:8001
+2026-12-04 01:10:37,305 [registry] registry: site core-1 registered at 127.0.0.1:8103
+2026-12-04 01:10:37,357 [registry] registry: site cloud-1 registered at 127.0.0.1:8104
+2026-12-04 01:10:37,361 [registry] registry: site edge-A registered at 127.0.0.1:8101
+2026-12-04 01:10:37,370 [registry] registry: site edge-B registered at 127.0.0.1:8102
+2026-12-04 01:10:37,446 [registry] registry: service orchestrator registered at 127.0.0.1:8000
+2026-12-04 01:10:52,887 [registry] registry: cloud-1 SUSPECT (no heartbeat for 3.4 s)
+2026-12-04 01:10:55,289 [registry] registry: site cloud-1 registered at 127.0.0.1:8104
+2026-12-04 01:10:58,422 [registry] registry: service orchestrator registered at 127.0.0.1:8002
+2026-12-04 01:10:58,580 [registry] registry: service orch-o1 registered at 127.0.0.1:8000
+2026-12-04 01:11:04,406 [registry] registry: dn-1 SUSPECT (no heartbeat for 3.2 s)
+2026-12-04 01:11:04,636 [registry] registry: datanode dn-1 registered at 127.0.0.1:8051

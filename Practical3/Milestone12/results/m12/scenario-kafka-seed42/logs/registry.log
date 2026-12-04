@@ -1,0 +1,23 @@
+2026-12-04 01:06:38,314 [registry] registry: registry pid 28034 on 127.0.0.1:8010
+2026-12-04 01:06:38,734 [registry] registry: service statestore registered at 127.0.0.1:8030
+2026-12-04 01:06:38,853 [registry] registry: datanode dn-2 registered at 127.0.0.1:8052
+2026-12-04 01:06:38,896 [registry] registry: datanode dn-1 registered at 127.0.0.1:8051
+2026-12-04 01:06:38,988 [registry] registry: service namenode registered at 127.0.0.1:8050
+2026-12-04 01:06:38,997 [registry] registry: datanode dn-3 registered at 127.0.0.1:8053
+2026-12-04 01:06:38,998 [registry] registry: service telemetry registered at 127.0.0.1:8020
+2026-12-04 01:06:39,021 [registry] registry: service orch-o1 registered at 127.0.0.1:8000
+2026-12-04 01:06:39,036 [registry] registry: service orch-o3 registered at 127.0.0.1:8002
+2026-12-04 01:06:39,051 [registry] registry: gateway gw-A registered at 127.0.0.1:8201
+2026-12-04 01:06:39,069 [registry] registry: gateway gw-B registered at 127.0.0.1:8202
+2026-12-04 01:06:39,080 [registry] registry: service orch-o2 registered at 127.0.0.1:8001
+2026-12-04 01:06:39,503 [registry] registry: service orchestrator registered at 127.0.0.1:8000
+2026-12-04 01:06:39,512 [registry] registry: site edge-A registered at 127.0.0.1:8101
+2026-12-04 01:06:39,525 [registry] registry: site cloud-1 registered at 127.0.0.1:8104
+2026-12-04 01:06:39,540 [registry] registry: site core-1 registered at 127.0.0.1:8103
+2026-12-04 01:06:39,551 [registry] registry: site edge-B registered at 127.0.0.1:8102
+2026-12-04 01:06:55,869 [registry] registry: cloud-1 SUSPECT (no heartbeat for 3.3 s)
+2026-12-04 01:06:58,814 [registry] registry: site cloud-1 registered at 127.0.0.1:8104
+2026-12-04 01:07:01,867 [registry] registry: service orchestrator registered at 127.0.0.1:8002
+2026-12-04 01:07:02,147 [registry] registry: service orch-o1 registered at 127.0.0.1:8000
+2026-12-04 01:07:07,389 [registry] registry: dn-1 SUSPECT (no heartbeat for 3.2 s)
+2026-12-04 01:07:07,659 [registry] registry: datanode dn-1 registered at 127.0.0.1:8051
