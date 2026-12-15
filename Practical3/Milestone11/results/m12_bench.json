@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "datanodes": 3,
+    "chunk_kb": 64,
+    "reps": 3
+  },
+  "throughput": {
+    "0.25": {
+      "write_MBps": [
+        23.616438739648483,
+        12.55628217699207
+      ],
+      "read_MBps": [
+        55.044492298598755,
+        13.345146829092942
+      ]
+    },
+    "1.0": {
+      "write_MBps": [
+        40.887776648387764,
+        2.9057021124692084
+      ],
+      "read_MBps": [
+        77.9030754046224,
+        31.653620634962703
+      ]
+    },
+    "4.0": {
+      "write_MBps": [
+        39.99571035224849,
+        6.805333566925636
+      ],
+      "read_MBps": [
+        73.46714737986984,
+        29.04185645185487
+      ]
+    }
+  },
+  "availability": {
+    "R=1,crash=1": {
+      "runs": [
+        {
+          "readable_immediately": 0.65625,
+          "detect_s": 2.41913271500016,
+          "restored_s": null,
+          "readable_after": 0.65625,
+          "under_replicated_end": 11
+        },
+        {
+          "readable_immediately": 0.65625,
+          "detect_s": 2.427251907000027,
+          "restored_s": null,
+          "readable_after": 0.65625,
+          "under_replicated_end": 11
+        },
+        {
+          "readable_immediately": 0.65625,
+          "detect_s": 2.425952129000052,
+          "restored_s": null,
+          "readable_after": 0.65625,
+          "under_replicated_end": 11
+        }
+      ],
+      "readable_immediately": [
+        0.65625,
+        0.0
+      ],
+      "detect_s": [
+        2.424112250333413,
+        0.010834444968788305
+      ],
+      "readable_after": [
+        0.65625,
+        0.0
+      ],
+      "replication_restored": 0
+    },
+    "R=1,crash=2": {
+      "runs": [
+        {
+          "readable_immediately": 0.3125,
+          "detect_s": 2.915447084999869,
+          "restored_s": null,
+          "readable_after": 0.3125,
+          "under_replicated_end": 22
+        },
+        {
+          "readable_immediately": 0.3125,
+          "detect_s": 2.9189335500000197,
+          "restored_s": null,
+          "readable_after": 0.3125,
+          "under_replicated_end": 22
+        },
+        {
+          "readable_immediately": 0.3125,
+          "detect_s": 2.91711208300012,
+          "restored_s": null,
+          "readable_after": 0.3125,
+          "under_replicated_end": 22
+        }
+      ],
+      "readable_immediately": [
+        0.3125,
+        0.0
+      ],
+      "detect_s": [
+        2.9171642393333364,
+        0.004332232648980461
+      ],
+      "readable_after": [
+        0.3125,
+        0.0
+      ],
+      "replication_restored": 0
+    },
+    "R=2,crash=1": {
+      "runs": [
+        {
+          "readable_immediately": 1.0,
+          "detect_s": 2.43179327200005,
+          "restored_s": 2.431813831999989,
+          "readable_after": 1.0,
+          "under_replicated_end": 0
+        },
+        {
+          "readable_immediately": 1.0,
+          "detect_s": 2.436895661000108,
+          "restored_s": 2.436896992000129,
+          "readable_after": 1.0,
+          "under_replicated_end": 0
+        },
+        {
+          "readable_immediately": 1.0,
+          "detect_s": 2.4269109820002086,
+          "restored_s": 2.527178115999959,
+          "readable_after": 1.0,
+          "under_replicated_end": 0
+        }
+      ],
+      "readable_immediately": [
+        1.0,
+        0.0
+      ],
+      "detect_s": [
+        2.4318666383334553,
+        0.01240366418533336
+      ],
+      "readable_after": [
+        1.0,
+        0.0
+      ],
+      "replication_restored": 3
+    },
+    "R=2,crash=2": {
+      "runs": [
+        {
+          "readable_immediately": 0.65625,
+          "detect_s": 2.9245347380001476,
+          "restored_s": null,
+          "readable_after": 0.65625,
+          "under_replicated_end": 32
+        },
+        {
+          "readable_immediately": 0.65625,
+          "detect_s": 2.932280801000161,
+          "restored_s": null,
+          "readable_after": 0.65625,
+          "under_replicated_end": 32
+        },
+        {
+          "readable_immediately": 0.65625,
+          "detect_s": 2.9309178969997447,
+          "restored_s": null,
+          "readable_after": 0.65625,
+          "under_replicated_end": 32
+        }
+      ],
+      "readable_immediately": [
+        0.65625,
+        0.0
+      ],
+      "detect_s": [
+        2.9292444786666842,
+        0.010273457839284836
+      ],
+      "readable_after": [
+        0.65625,
+        0.0
+      ],
+      "replication_restored": 0
+    },
+    "R=3,crash=1": {
+      "runs": [
+        {
+          "readable_immediately": 1.0,
+          "detect_s": 2.4287814809999873,
+          "restored_s": null,
+          "readable_after": 1.0,
+          "under_replicated_end": 32
+        },
+        {
+          "readable_immediately": 1.0,
+          "detect_s": 2.4346973259998776,
+          "restored_s": null,
+          "readable_after": 1.0,
+          "under_replicated_end": 32
+        },
+        {
+          "readable_immediately": 1.0,
+          "detect_s": 2.431156396999995,
+          "restored_s": null,
+          "readable_after": 1.0,
+          "under_replicated_end": 32
+        }
+      ],
+      "readable_immediately": [
+        1.0,
+        0.0
+      ],
+      "detect_s": [
+        2.4315450679999535,
+        0.007395906296871949
+      ],
+      "readable_after": [
+        1.0,
+        0.0
+      ],
+      "replication_restored": 0
+    },
+    "R=3,crash=2": {
+      "runs": [
+        {
+          "readable_immediately": 1.0,
+          "detect_s": 2.9361076690001937,
+          "restored_s": null,
+          "readable_after": 1.0,
+          "under_replicated_end": 32
+        },
+        {
+          "readable_immediately": 1.0,
+          "detect_s": 2.941481552999903,
+          "restored_s": null,
+          "readable_after": 1.0,
+          "under_replicated_end": 32
+        },
+        {
+          "readable_immediately": 1.0,
+          "detect_s": 2.936818628999845,
+          "restored_s": null,
+          "readable_after": 1.0,
+          "under_replicated_end": 32
+        }
+      ],
+      "readable_immediately": [
+        1.0,
+        0.0
+      ],
+      "detect_s": [
+        2.9381359503333138,
+        0.007252037673394113
+      ],
+      "readable_after": [
+        1.0,
+        0.0
+      ],
+      "replication_restored": 0
+    }
+  }
+}

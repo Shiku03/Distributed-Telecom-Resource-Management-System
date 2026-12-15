@@ -1,0 +1,11 @@
+2026-12-03 22:24:32,340 [cloud-1] site: site pid 728, worker pids [737, 743, 745, 746]
+2026-12-03 22:24:36,947 [cloud-1] site: instance S00003 (Transcoder) running, cpu=2000, traffic-driven
+2026-12-03 22:24:36,951 [cloud-1] site: instance S00004 (IoT-GW) running, cpu=250, traffic-driven
+2026-12-03 22:24:36,957 [cloud-1] site: instance S00006 (IMS-CSCF) running, cpu=500, traffic-driven
+2026-12-03 22:24:36,960 [cloud-1] site: instance S00007 (Transcoder) running, cpu=2000, traffic-driven
+2026-12-03 22:24:36,965 [cloud-1] site: instance S00008 (IoT-GW) running, cpu=250, traffic-driven
+2026-12-03 22:24:36,970 [cloud-1] site: instance S00010 (IMS-CSCF) running, cpu=500, traffic-driven
+2026-12-03 22:24:36,973 [cloud-1] site: instance S00011 (Transcoder) running, cpu=2000, traffic-driven
+2026-12-03 22:24:36,976 [cloud-1] site: instance S00012 (IoT-GW) running, cpu=250, traffic-driven
+2026-12-03 22:24:53,269 [cloud-1] site: site pid 804, worker pids [805, 806, 807, 808]
+2026-12-03 22:24:56,017 [cloud-1] site: instance S00013 (IoT-GW) running, cpu=250, traffic-driven

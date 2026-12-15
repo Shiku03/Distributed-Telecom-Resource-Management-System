@@ -1,0 +1,8 @@
+{"r":"PREPARED","txn":"T00001","t":1796335837.8753176,"parts":[{"i":0,"site":"edge-A","path":[],"latency_ms":0.0,"service":"UPF","ingress":"edge-A","demand":{"cpu":500.0,"mem":256.0,"bw":50.0},"holding_s":2.0,"debug_delay_ms":0,"cap":{"cpu":4000.0,"mem":4096.0,"bw":2000.0},"host":"127.0.0.1","port":8101,"tier":"edge"}],"total":{"cpu":500.0,"mem":256.0,"bw":50.0},"participants":{"edge-A":["127.0.0.1",8101],"core-1":["127.0.0.1",8103]},"proto":"2pc","coord":"orchestrator"}
+{"r":"COMMITTED","txn":"T00001","t":1796335837.877072,"expires":{"T00001.0":1796335839.8770666},"how":"coordinator"}
+{"r":"EXIT","sid":"T00001.0","t":1796335839.8861861}
+{"r":"PREPARED","txn":"T00002","t":1796335840.381863,"parts":[{"i":0,"site":"edge-A","path":["edge-A<->core-1"],"latency_ms":5.0,"service":"chain-0","ingress":"core-1","demand":{"cpu":2400.0,"mem":1.0,"bw":1.0},"holding_s":1.0,"debug_delay_ms":0,"cap":{"cpu":4000.0,"mem":4096.0,"bw":2000.0},"host":"127.0.0.1","port":8101,"tier":"edge"}],"total":{"cpu":2400.0,"mem":1.0,"bw":1.0},"participants":{"edge-A":["127.0.0.1",8101],"edge-B":["127.0.0.1",8102]},"proto":"2pc","coord":"orchestrator"}
+{"r":"ABORTED","txn":"T00003","t":1796335840.8673189,"why":"coordinator"}
+{"r":"ABORTED","txn":"T00003","t":1796335840.8674047,"why":"cancelled"}
+{"r":"COMMITTED","txn":"T00002","t":1796335840.8688164,"expires":{"T00002.0":1796335841.8688133},"how":"coordinator"}
+{"r":"EXIT","sid":"T00002.0","t":1796335841.8752325}

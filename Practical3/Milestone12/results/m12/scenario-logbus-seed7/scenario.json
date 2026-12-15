@@ -1,0 +1,615 @@
+{
+ "meta": {
+  "seed": 7,
+  "policy": "tier_aware",
+  "kafka": false,
+  "bus_backend": "logbus (Kafka semantics, telerm/bus.py)",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39",
+  "cpu_count": 2,
+  "started": "2026-12-04 01:09:21",
+  "s12": {
+   "note": "S12 services. telemetry_ms: site telemetry interval on the event bus (Kafka topic telecom.node.telemetry); a site silent for miss_k intervals is failed over.",
+   "bus": {
+    "port": 8040,
+    "location": "core-1"
+   },
+   "statestore": {
+    "port": 8030,
+    "location": "core-1"
+   },
+   "dfs": {
+    "replication": 2,
+    "namenode": {
+     "port": 8050,
+     "location": "cloud-1"
+    },
+    "datanodes": [
+     {
+      "id": "dn-1",
+      "port": 8051,
+      "location": "core-1"
+     },
+     {
+      "id": "dn-2",
+      "port": 8052,
+      "location": "cloud-1"
+     },
+     {
+      "id": "dn-3",
+      "port": 8053,
+      "location": "cloud-1"
+     }
+    ],
+    "dead_after_s": 3.0
+   },
+   "telemetry_ms": 500,
+   "miss_k": 3,
+   "snapshot_s": 3.0,
+   "gateway_retry_s": 5.0,
+   "usage_flush_s": 1.0,
+   "usage_mode": "cas",
+   "kafka": {
+    "bootstrap_compose": "kafka:9092",
+    "topic": "telecom.node.telemetry",
+    "partitions": 3
+   }
+  },
+  "rate_per_session": 5.0,
+  "sessions": 12,
+  "mode": "proposed (S12)"
+ },
+ "naming": {
+  "registered": {
+   "service": [
+    "bus",
+    "namenode",
+    "orch-o1",
+    "orch-o2",
+    "orch-o3",
+    "statestore",
+    "telemetry"
+   ],
+   "gateway": [
+    "gw-A",
+    "gw-B"
+   ],
+   "datanode": [
+    "dn-1",
+    "dn-2",
+    "dn-3"
+   ],
+   "site": [
+    "cloud-1",
+    "core-1",
+    "edge-A",
+    "edge-B"
+   ]
+  },
+  "lookups": 300,
+  "lookup_ms_mean": 0.312,
+  "lookup_ms_p95": 0.585
+ },
+ "election_initial": {
+  "leader": "orch-o1",
+  "term": 1,
+  "lookup_after_s": 0.025
+ },
+ "txn_commit": {
+  "status": "COMMITTED",
+  "txn": "T00001",
+  "latency_ms": 4.791,
+  "plan_ms": 0.195,
+  "begin_ms": 0.514,
+  "prepare_ms": 1.206,
+  "decide_ms": 0.555,
+  "phase2_ms": null
+ },
+ "deadlock": {
+  "T1": "COMMITTED",
+  "T1_reason": null,
+  "T2": "ABORTED",
+  "T2_reason": "deadlock_victim",
+  "both_answered_ms": 507.586,
+  "deadlocks_detected": 1,
+  "victims": 1,
+  "detect_resolve_s": [
+   0.202
+  ]
+ },
+ "admission": {
+  "admitted": 12,
+  "blocked": 0,
+  "admit_ms_mean": 2.712,
+  "admit_ms_p95": 3.257,
+  "placement": {
+   "edge-A": [
+    "S00001:vRAN-DU",
+    "S00009:UPF"
+   ],
+   "edge-B": [
+    "S00002:vRAN-DU"
+   ],
+   "cloud-1": [
+    "S00003:Transcoder",
+    "S00004:IoT-GW",
+    "S00006:IMS-CSCF",
+    "S00007:Transcoder",
+    "S00008:IoT-GW",
+    "S00010:IMS-CSCF",
+    "S00011:Transcoder",
+    "S00012:IoT-GW"
+   ],
+   "core-1": [
+    "S00005:UPF"
+   ]
+  },
+  "sessions": [
+   {
+    "sid": "S00001",
+    "gw": "gw-A",
+    "service": "vRAN-DU",
+    "site": "edge-A",
+    "tier": "edge",
+    "ingress": "edge-A"
+   },
+   {
+    "sid": "S00002",
+    "gw": "gw-B",
+    "service": "vRAN-DU",
+    "site": "edge-B",
+    "tier": "edge",
+    "ingress": "edge-B"
+   },
+   {
+    "sid": "S00003",
+    "gw": "gw-A",
+    "service": "Transcoder",
+    "site": "cloud-1",
+    "tier": "cloud",
+    "ingress": "edge-A"
+   },
+   {
+    "sid": "S00004",
+    "gw": "gw-B",
+    "service": "IoT-GW",
+    "site": "cloud-1",
+    "tier": "cloud",
+    "ingress": "edge-B"
+   },
+   {
+    "sid": "S00005",
+    "gw": "gw-A",
+    "service": "UPF",
+    "site": "core-1",
+    "tier": "core",
+    "ingress": "edge-A"
+   },
+   {
+    "sid": "S00006",
+    "gw": "gw-B",
+    "service": "IMS-CSCF",
+    "site": "cloud-1",
+    "tier": "cloud",
+    "ingress": "edge-B"
+   },
+   {
+    "sid": "S00007",
+    "gw": "gw-A",
+    "service": "Transcoder",
+    "site": "cloud-1",
+    "tier": "cloud",
+    "ingress": "edge-A"
+   },
+   {
+    "sid": "S00008",
+    "gw": "gw-B",
+    "service": "IoT-GW",
+    "site": "cloud-1",
+    "tier": "cloud",
+    "ingress": "edge-B"
+   },
+   {
+    "sid": "S00009",
+    "gw": "gw-A",
+    "service": "UPF",
+    "site": "edge-A",
+    "tier": "edge",
+    "ingress": "edge-A"
+   },
+   {
+    "sid": "S00010",
+    "gw": "gw-B",
+    "service": "IMS-CSCF",
+    "site": "cloud-1",
+    "tier": "cloud",
+    "ingress": "edge-B"
+   },
+   {
+    "sid": "S00011",
+    "gw": "gw-A",
+    "service": "Transcoder",
+    "site": "cloud-1",
+    "tier": "cloud",
+    "ingress": "edge-A"
+   },
+   {
+    "sid": "S00012",
+    "gw": "gw-B",
+    "service": "IoT-GW",
+    "site": "cloud-1",
+    "tier": "cloud",
+    "ingress": "edge-B"
+   },
+   {
+    "sid": "S00013",
+    "gw": "gw-B",
+    "service": "IoT-GW",
+    "site": "cloud-1",
+    "tier": "cloud",
+    "ingress": "edge-B"
+   }
+  ]
+ },
+ "site_crash": {
+  "site": "cloud-1",
+  "instances": [
+   "S00003",
+   "S00004",
+   "S00006",
+   "S00007",
+   "S00008",
+   "S00010",
+   "S00011",
+   "S00012"
+  ],
+  "t_crash": 14.309,
+  "detect_s": 1.465,
+  "failover": {
+   "site": "cloud-1",
+   "wall": 1796335777.465,
+   "detected_after_silence_s": 1.532,
+   "sessions": 8,
+   "moved": 8,
+   "lost": 0,
+   "per_session_ms": [
+    2.77,
+    3.03,
+    2.32,
+    2.37,
+    2.13,
+    1.63,
+    2.53,
+    2.93
+   ],
+   "term": 1,
+   "failover_ms": 19.75
+  },
+  "restored": {
+   "S00007": 1.48,
+   "S00012": 1.547,
+   "S00003": 1.588,
+   "S00010": 1.664,
+   "S00006": 1.671,
+   "S00011": 1.673,
+   "S00004": 1.761,
+   "S00008": 1.923
+  },
+  "mttr_s_mean": 1.663,
+  "mttr_s_max": 1.923,
+  "tasks_after_crash": 165,
+  "user_visible_errors": 0,
+  "victim_task_success_pct_after_crash": 100.0,
+  "repair_to_telemetry_s": 0.826
+ },
+ "leader_crash": {
+  "old": "orch-o1",
+  "old_term": 1,
+  "new": "orch-o3",
+  "new_term": 2,
+  "election_s": 0.596,
+  "admission_during_election": "ACCEPTED",
+  "admission_latency_ms": 655.585
+ },
+ "dfs": {
+  "snapshots": 8,
+  "latest": "/telerm/snapshots/alloc-t002-o3-00001.json",
+  "replicas": [
+   "dn-1",
+   "dn-3"
+  ],
+  "killed": "dn-1",
+  "read_after_crash_ok": true,
+  "read_ms": 1.611,
+  "replica_failovers": 1,
+  "detect_s": 2.964,
+  "rereplicated_s": 2.964,
+  "repairs": 6,
+  "snapshot_state_hash": "26fafedea9c35c7c",
+  "snapshot_term": 2
+ },
+ "consistency": {
+  "raft_hashes": {
+   "orch-o1": [
+    "26fafedea9c35c7c",
+    37,
+    37
+   ],
+   "orch-o2": [
+    "26fafedea9c35c7c",
+    37,
+    37
+   ],
+   "orch-o3": [
+    "26fafedea9c35c7c",
+    37,
+    37
+   ]
+  },
+  "raft_identical": true,
+  "routes_disagreeing": 0,
+  "active_on_failed_site": 0,
+  "usage_total": 1523,
+  "usage_sum_gateways": 1523,
+  "usage_sum_instances": 1523,
+  "client_ok_tasks": 1523,
+  "lost_updates": 0,
+  "statestore": {
+   "pid": 28404,
+   "keys": 16,
+   "get": 454,
+   "version": 0,
+   "cas_ok": 453,
+   "cas_conflict": 1,
+   "put": 0,
+   "duplicates": 0,
+   "comm": {
+    "msgs_sent": 945,
+    "bytes_sent": 49352,
+    "msgs_recv": 946,
+    "bytes_recv": 79948,
+    "call_errors": 0,
+    "connections_opened": 36
+   }
+  },
+  "gateway_state_clients": {
+   "gw-A": {
+    "rpcs": 440,
+    "cas_attempts": 220,
+    "cas_conflicts": 0,
+    "cache_hits": 0,
+    "cache_misses": 0
+   },
+   "gw-B": {
+    "rpcs": 468,
+    "cas_attempts": 234,
+    "cas_conflicts": 1,
+    "cache_hits": 0,
+    "cache_misses": 0
+   }
+  }
+ },
+ "metrics": {
+  "duration_s": 27.6,
+  "tasks": 1523,
+  "tasks_ok": 1523,
+  "throughput_tasks_per_s": 55.1,
+  "latency_ms": {
+   "mean": 26.216,
+   "p50": 13.896,
+   "p95": 56.487,
+   "p99": 58.305
+  },
+  "latency_ms_by_tier": {
+   "cloud": {
+    "mean": 37.856,
+    "p95": 56.943,
+    "n": 980
+   },
+   "core": {
+    "mean": 13.096,
+    "p95": 15.06,
+    "n": 139
+   },
+   "edge": {
+    "mean": 2.493,
+    "p95": 3.739,
+    "n": 404
+   }
+  },
+  "jitter_ms_mean": 15.709,
+  "loss_pct": 0.0,
+  "retried_tasks": 8,
+  "availability_user_pct": 100.0,
+  "cpu_mem_by_node": {
+   "registry": {
+    "kind": "service",
+    "cpu_pct_mean": 1.4,
+    "cpu_pct_max": 6.9,
+    "rss_mb_mean": 22.0
+   },
+   "telemetry": {
+    "kind": "service",
+    "cpu_pct_mean": 0.7,
+    "cpu_pct_max": 2.0,
+    "rss_mb_mean": 22.5
+   },
+   "gw-A": {
+    "kind": "gateway",
+    "cpu_pct_mean": 2.5,
+    "cpu_pct_max": 5.0,
+    "rss_mb_mean": 22.4
+   },
+   "gw-B": {
+    "kind": "gateway",
+    "cpu_pct_mean": 2.5,
+    "cpu_pct_max": 4.0,
+    "rss_mb_mean": 22.3
+   },
+   "orchestrator": {
+    "kind": "service",
+    "cpu_pct_mean": 2.9,
+    "cpu_pct_max": 6.0,
+    "rss_mb_mean": 24.1
+   },
+   "cloud-1": {
+    "kind": "site",
+    "cpu_pct_mean": 2.1,
+    "cpu_pct_max": 6.0,
+    "rss_mb_mean": 164.5
+   },
+   "edge-A": {
+    "kind": "site",
+    "cpu_pct_mean": 8.8,
+    "cpu_pct_max": 89.1,
+    "rss_mb_mean": 94.8
+   },
+   "edge-B": {
+    "kind": "site",
+    "cpu_pct_mean": 4.3,
+    "cpu_pct_max": 55.4,
+    "rss_mb_mean": 94.7
+   },
+   "core-1": {
+    "kind": "site",
+    "cpu_pct_mean": 7.3,
+    "cpu_pct_max": 84.7,
+    "rss_mb_mean": 164.6
+   }
+  },
+  "reservation_util_by_site": {
+   "edge-A": {
+    "cpu": 0.625,
+    "mem": 0.25,
+    "bw": 0.35
+   },
+   "core-1": {
+    "cpu": 0.562,
+    "mem": 0.211,
+    "bw": 0.096
+   },
+   "edge-B": {
+    "cpu": 0.875,
+    "mem": 0.375,
+    "bw": 0.25
+   },
+   "cloud-1": {
+    "cpu": 0.01,
+    "mem": 0.004,
+    "bw": 0.001
+   }
+  },
+  "link_bw_util": {
+   "edge-A<->core-1": 0.8,
+   "edge-B<->core-1": 0.18,
+   "edge-A<->edge-B": 0.5,
+   "core-1<->cloud-1": 0.002
+  },
+  "telemetry_bus": {
+   "backend": "logbus",
+   "records": 268,
+   "polls": 351,
+   "poll_errors": 0,
+   "delay_ms_mean": 52.06,
+   "delay_ms_p95": 97.878,
+   "dead": [],
+   "last_seen_s": {
+    "edge-A": 0.17,
+    "edge-B": 0.16,
+    "cloud-1": 0.27,
+    "core-1": 0.12
+   }
+  },
+  "snapshots": {
+   "written": 4,
+   "failed": 0,
+   "bytes": 7039,
+   "last_path": "/telerm/snapshots/alloc-t002-o3-00004.json",
+   "write_ms_mean": 3.19
+  },
+  "bus_broker": {
+   "produced": 268,
+   "fetched": 796
+  },
+  "bus_records_per_s": 7.35,
+  "raft": {
+   "orch-o1": {
+    "msgs_sent": 302,
+    "bytes_sent": 36305,
+    "commits": 0,
+    "commit_ms_mean": null,
+    "role": "follower"
+   },
+   "orch-o2": {
+    "msgs_sent": 1046,
+    "bytes_sent": 182640,
+    "commits": 0,
+    "commit_ms_mean": null,
+    "role": "follower"
+   },
+   "orch-o3": {
+    "msgs_sent": 1277,
+    "bytes_sent": 269694,
+    "commits": 1,
+    "commit_ms_mean": 41.986,
+    "role": "leader"
+   }
+  },
+  "admit_ms_mean": 44.512,
+  "txn_stats": {
+   "requests": 0,
+   "committed": 0,
+   "aborted": 0,
+   "blocked_plan": 0,
+   "no_votes": 0,
+   "timeouts": 0,
+   "recovered": 0,
+   "phase2_retries": 0,
+   "msgs": 520,
+   "orphans": 0
+  },
+  "registry_ms_mean": 0.616
+ },
+ "timeline": [
+  "[t=   0.0s]       mode: proposed (S12)",
+  "[t=   0.0s]       starting 17 services as separate OS processes (telemetry bus: stand-in log broker)",
+  "[t=   1.2s] >>> == M10 naming: every service registered by name in the registry",
+  "[t=   1.2s]          datanode : dn-1, dn-2, dn-3",
+  "[t=   1.2s]          gateway  : gw-A, gw-B",
+  "[t=   1.2s]          service  : bus, namenode, orch-o1, orch-o2, orch-o3, statestore, telemetry",
+  "[t=   1.2s]          site     : cloud-1, core-1, edge-A, edge-B",
+  "[t=   1.3s]          name resolution: 300 lookups, mean 0.312 ms, p95 0.585 ms",
+  "[t=   1.4s] >>> == M4 coordination: Raft leader orch-o1 (term 1) of orch-o1, orch-o2, orch-o3",
+  "[t=   1.8s]          leader receives telemetry from ['cloud-1', 'core-1', 'edge-A', 'edge-B'] via logbus",
+  "[t=   1.8s] >>> == M5 distributed transaction: 2-site service chain with two-phase commit",
+  "[t=   1.8s]          chain T00001: COMMITTED across edge-A + core-1 in 4.8 ms",
+  "[t=   4.3s] >>> == M6 deadlock: two chains lock edge-A and edge-B in opposite order",
+  "[t=   4.8s]          T1 COMMITTED (-), T2 ABORTED (deadlock_victim); deadlocks detected 1, victims 1, both answered after 508 ms",
+  "[t=   6.3s] >>> == M1-M3 processing: admitting 12 service instances through the edge gateways",
+  "[t=   6.3s]          cloud-1  S00003:Transcoder, S00004:IoT-GW, S00006:IMS-CSCF, S00007:Transcoder, S00008:IoT-GW, S00010:IMS-CSCF, S00011:Transcoder, S00012:IoT-GW",
+  "[t=   6.3s]          core-1   S00005:UPF",
+  "[t=   6.3s]          edge-A   S00001:vRAN-DU, S00009:UPF",
+  "[t=   6.3s]          edge-B   S00002:vRAN-DU",
+  "[t=   6.3s]          traffic started: 12 flows x 5.0/s (Poisson), 256 KB per task",
+  "[t=  14.3s] >>> == M7 fault tolerance + Kafka telemetry: crash site cloud-1 (8 instances)",
+  "[t=  14.3s] !!!    CRASH: cloud-1 killed (SIGKILL, no clean shutdown)",
+  "[t=  15.8s] >>>    DETECTED by orch-o1: no telemetry from cloud-1 for 3 x 500 ms",
+  "[t=  15.8s] >>>    FAILOVER: 8 instances moved, 0 lost (no feasible site in their latency budget), 20 ms",
+  "[t=  19.8s] +++    service restored for 8/8 instances; MTTR mean 1.66 s; errors seen by users 0 of 165 tasks",
+  "[t=  19.8s] +++    REPAIR: restarting cloud-1",
+  "[t=  20.7s] +++    cloud-1 telemetry resumed 0.83 s after restart; site usable again",
+  "[t=  22.7s] >>> == M4 leader crash: kill Raft leader orch-o1 (term 1)",
+  "[t=  22.7s] !!!    CRASH: orch-o1 killed",
+  "[t=  23.3s] >>>    NEW LEADER orch-o3 (term 2) after 0.60 s; admission sent during the election: ACCEPTED after 656 ms",
+  "[t=  26.3s] >>> == M12 distributed storage: allocation snapshots in the DFS (R = 2)",
+  "[t=  26.3s]          8 snapshots written; latest /telerm/snapshots/alloc-t002-o3-00001.json on dn-1, dn-3",
+  "[t=  26.3s] !!!    CRASH: DataNode dn-1 killed",
+  "[t=  26.3s] >>>    snapshot read back after the crash in 1.6 ms (1 replica failover); content identical: True; state hash 26fafedea9c35c7c",
+  "[t=  29.3s] +++    NameNode declared dn-1 dead after 2.96 s; re-replication complete after 2.96 s (6 chunks copied)",
+  "[t=  36.4s] >>> == consistency checks",
+  "[t=  36.4s]          Raft replicas: state hash IDENTICAL on 3 replicas (orch-o1:26fafede@37, orch-o2:26fafede@37, orch-o3:26fafede@37)",
+  "[t=  36.5s]          routes in the registry that disagree with the replicated allocation table: 0",
+  "[t=  36.5s]          shared usage accounting (CAS): total 1523, sum per gateway 1523, sum per instance 1523, tasks the clients saw succeed 1523",
+  "[t=  36.5s]          throughput 55.1 tasks/s, latency mean 26.216 ms (p95 56.487), jitter 15.709 ms, loss 0.0 %, telemetry delay 52.06 ms (logbus)"
+ ]
+}

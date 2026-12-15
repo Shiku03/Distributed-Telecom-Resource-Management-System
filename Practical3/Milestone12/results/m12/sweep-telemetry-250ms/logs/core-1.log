@@ -1,0 +1,9 @@
+2026-12-04 01:10:37,300 [core-1] site: site pid 28560, worker pids [28563, 28564, 28565, 28566]
+2026-12-04 01:10:42,399 [core-1] site: instance S00005 (UPF) running, cpu=1000, traffic-driven
+2026-12-04 01:10:51,022 [core-1] site: instance S00004 (IoT-GW) running, cpu=250, traffic-driven
+2026-12-04 01:10:51,023 [core-1] site: instance S00006 (IMS-CSCF) running, cpu=500, traffic-driven
+2026-12-04 01:10:51,025 [core-1] site: instance S00007 (Transcoder) running, cpu=2000, traffic-driven
+2026-12-04 01:10:51,026 [core-1] site: instance S00008 (IoT-GW) running, cpu=250, traffic-driven
+2026-12-04 01:10:51,027 [core-1] site: instance S00010 (IMS-CSCF) running, cpu=500, traffic-driven
+2026-12-04 01:10:51,029 [core-1] site: instance S00011 (Transcoder) running, cpu=2000, traffic-driven
+2026-12-04 01:10:51,030 [core-1] site: instance S00012 (IoT-GW) running, cpu=250, traffic-driven

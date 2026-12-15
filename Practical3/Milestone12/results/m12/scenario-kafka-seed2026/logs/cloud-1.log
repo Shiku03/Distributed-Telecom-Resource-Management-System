@@ -1,0 +1,44 @@
+2026-12-04 01:07:55,025 [cloud-1] site: site pid 28232, worker pids [28246, 28247, 28248, 28249]
+2026-12-04 01:07:55,379 [cloud-1] kafka.net.manager: Attempting bootstrap to bootstrap-0 at 127.0.0.1:29092 (rack None)
+2026-12-04 01:07:55,380 [cloud-1] kafka.net.manager: Initializing connection for node_id bootstrap-0 at 127.0.0.1:29092 (rack=None)
+2026-12-04 01:07:55,386 [cloud-1] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-46220]>: connected to <socket.socket fd=25, family=2, type=1, proto=6, laddr=('127.0.0.1', 46220), raddr=('127.0.0.1', 29092)>
+2026-12-04 01:07:55,390 [cloud-1] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 host=[127.0.0.1:29092<-46220] broker_version=unknown (initializing)>: Broker version identified as 3.9
+2026-12-04 01:07:55,390 [cloud-1] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 host=[127.0.0.1:29092<-46220] broker_version=(3, 9) (connected)>: Connected
+2026-12-04 01:07:55,394 [cloud-1] kafka.cluster: Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 0)
+2026-12-04 01:07:55,395 [cloud-1] kafka.net.manager: Bootstrap complete: ClusterMetadata(brokers: 1, topics: 1, coordinators: 0)
+2026-12-04 01:07:55,395 [cloud-1] kafka.net.manager: Closing bootstrap connection bootstrap-0
+2026-12-04 01:07:55,395 [cloud-1] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-46220]>: Closing transport
+2026-12-04 01:07:55,398 [cloud-1] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 broker_version=(3, 9) (disconnected)>: Connection closed
+2026-12-04 01:07:55,398 [cloud-1] kafka.cluster: Starting metadata refresh loop
+2026-12-04 01:07:55,398 [cloud-1] kafka.producer.kafka: <KafkaProducer client_id=kafka-python-producer-1 transactional_id=None>: Idempotence will be disabled because user-provided config conflicts with idempotent defaults: acks=1
+2026-12-04 01:07:55,900 [cloud-1] kafka.net.manager: Initializing connection for node_id 111 at 127.0.0.1:29092 (rack=None)
+2026-12-04 01:07:55,900 [cloud-1] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-46268]>: connected to <socket.socket fd=25, family=2, type=1, proto=6, laddr=('127.0.0.1', 46268), raddr=('127.0.0.1', 29092)>
+2026-12-04 01:07:55,901 [cloud-1] kafka.net.connection: <KafkaConnection node_id=111 host=[127.0.0.1:29092<-46268] broker_version=(3, 9) (connected)>: Connected
+2026-12-04 01:08:00,552 [cloud-1] site: instance S00003 (Transcoder) running, cpu=2000, traffic-driven
+2026-12-04 01:08:00,556 [cloud-1] site: instance S00004 (IoT-GW) running, cpu=250, traffic-driven
+2026-12-04 01:08:00,561 [cloud-1] site: instance S00006 (IMS-CSCF) running, cpu=500, traffic-driven
+2026-12-04 01:08:00,565 [cloud-1] site: instance S00007 (Transcoder) running, cpu=2000, traffic-driven
+2026-12-04 01:08:00,569 [cloud-1] site: instance S00008 (IoT-GW) running, cpu=250, traffic-driven
+2026-12-04 01:08:00,578 [cloud-1] site: instance S00010 (IMS-CSCF) running, cpu=500, traffic-driven
+2026-12-04 01:08:00,584 [cloud-1] site: instance S00011 (Transcoder) running, cpu=2000, traffic-driven
+2026-12-04 01:08:00,588 [cloud-1] site: instance S00012 (IoT-GW) running, cpu=250, traffic-driven
+2026-12-04 01:08:14,317 [cloud-1] site: site pid 28276, worker pids [28277, 28278, 28279, 28280]
+2026-12-04 01:08:14,424 [cloud-1] kafka.net.manager: Attempting bootstrap to bootstrap-0 at 127.0.0.1:29092 (rack None)
+2026-12-04 01:08:14,424 [cloud-1] kafka.net.manager: Initializing connection for node_id bootstrap-0 at 127.0.0.1:29092 (rack=None)
+2026-12-04 01:08:14,427 [cloud-1] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-41108]>: connected to <socket.socket fd=25, family=2, type=1, proto=6, laddr=('127.0.0.1', 41108), raddr=('127.0.0.1', 29092)>
+2026-12-04 01:08:14,431 [cloud-1] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 host=[127.0.0.1:29092<-41108] broker_version=unknown (initializing)>: Broker version identified as 3.9
+2026-12-04 01:08:14,431 [cloud-1] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 host=[127.0.0.1:29092<-41108] broker_version=(3, 9) (connected)>: Connected
+2026-12-04 01:08:14,436 [cloud-1] kafka.cluster: Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 0)
+2026-12-04 01:08:14,437 [cloud-1] kafka.net.manager: Bootstrap complete: ClusterMetadata(brokers: 1, topics: 1, coordinators: 0)
+2026-12-04 01:08:14,437 [cloud-1] kafka.net.manager: Closing bootstrap connection bootstrap-0
+2026-12-04 01:08:14,437 [cloud-1] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-41108]>: Closing transport
+2026-12-04 01:08:14,437 [cloud-1] kafka.net.connection: <KafkaConnection node_id=bootstrap-0 broker_version=(3, 9) (disconnected)>: Connection closed
+2026-12-04 01:08:14,437 [cloud-1] kafka.cluster: Starting metadata refresh loop
+2026-12-04 01:08:14,437 [cloud-1] kafka.producer.kafka: <KafkaProducer client_id=kafka-python-producer-1 transactional_id=None>: Idempotence will be disabled because user-provided config conflicts with idempotent defaults: acks=1
+2026-12-04 01:08:14,941 [cloud-1] kafka.net.manager: Initializing connection for node_id 111 at 127.0.0.1:29092 (rack=None)
+2026-12-04 01:08:14,941 [cloud-1] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-41116]>: connected to <socket.socket fd=25, family=2, type=1, proto=6, laddr=('127.0.0.1', 41116), raddr=('127.0.0.1', 29092)>
+2026-12-04 01:08:14,945 [cloud-1] kafka.net.connection: <KafkaConnection node_id=111 host=[127.0.0.1:29092<-41116] broker_version=(3, 9) (connected)>: Connected
+2026-12-04 01:08:17,648 [cloud-1] site: instance S00013 (IoT-GW) running, cpu=250, traffic-driven
+2026-12-04 01:08:31,297 [cloud-1] kafka.net.transport: <KafkaTCPTransport [127.0.0.1:29092<-41116]>: Closing transport
+2026-12-04 01:08:31,297 [cloud-1] kafka.net.connection: <KafkaConnection node_id=111 broker_version=(3, 9) (disconnected)>: Connection closed
+2026-12-04 01:08:31,297 [cloud-1] kafka.cluster: Stopping metadata refresh loop

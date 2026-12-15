@@ -1,0 +1,39 @@
+[t=   0.0s]       mode: baseline (S6 behaviour: no telemetry failover, no gateway retry)
+[t=   0.0s]       starting 17 services as separate OS processes (telemetry bus: stand-in log broker)
+[t=   1.1s] >>> == M10 naming: every service registered by name in the registry
+[t=   1.1s]          datanode : dn-1, dn-2, dn-3
+[t=   1.1s]          gateway  : gw-A, gw-B
+[t=   1.1s]          service  : bus, namenode, orch-o1, orch-o2, orch-o3, orchestrator, statestore, telemetry
+[t=   1.1s]          site     : cloud-1, core-1, edge-A, edge-B
+[t=   1.2s]          name resolution: 300 lookups, mean 0.381 ms, p95 0.618 ms
+[t=   1.2s] >>> == M4 coordination: Raft leader orch-o2 (term 1) of orch-o1, orch-o2, orch-o3
+[t=   1.2s] >>> == M5 distributed transaction: 2-site service chain with two-phase commit
+[t=   1.2s]          chain T00001: COMMITTED across edge-A + core-1 in 4.5 ms
+[t=   3.7s] >>> == M6 deadlock: two chains lock edge-A and edge-B in opposite order
+[t=   4.2s]          T1 COMMITTED (-), T2 ABORTED (deadlock_victim); deadlocks detected 1, victims 1, both answered after 444 ms
+[t=   5.7s] >>> == M1-M3 processing: admitting 12 service instances through the edge gateways
+[t=   5.7s]          cloud-1  S00003:Transcoder, S00004:IoT-GW, S00006:IMS-CSCF, S00007:Transcoder, S00008:IoT-GW, S00010:IMS-CSCF, S00011:Transcoder, S00012:IoT-GW
+[t=   5.7s]          core-1   S00005:UPF
+[t=   5.7s]          edge-A   S00001:vRAN-DU, S00009:UPF
+[t=   5.7s]          edge-B   S00002:vRAN-DU
+[t=   5.7s]          traffic started: 12 flows x 5.0/s (Poisson), 256 KB per task
+[t=  13.8s] >>> == M7 fault tolerance + Kafka telemetry: crash site cloud-1 (8 instances)
+[t=  13.8s] !!!    CRASH: cloud-1 killed (SIGKILL, no clean shutdown)
+[t=  17.8s] !!!    baseline: nobody moves the instances; their users depend on the site coming back
+[t=  21.8s] +++    no instance restored
+[t=  21.8s] +++    REPAIR: restarting cloud-1
+[t=  22.1s] +++    cloud-1 telemetry resumed 0.32 s after restart; site usable again
+[t=  24.1s] >>> == M4 leader crash: kill Raft leader orch-o2 (term 1)
+[t=  24.1s] !!!    CRASH: orch-o2 killed
+[t=  24.8s] >>>    NEW LEADER orch-o3 (term 2) after 0.58 s; admission sent during the election: ACCEPTED after 694 ms
+[t=  27.8s] >>> == M12 distributed storage: allocation snapshots in the DFS (R = 2)
+[t=  27.8s]          8 snapshots written; latest /telerm/snapshots/alloc-t002-o3-00001.json on dn-1, dn-3
+[t=  27.8s] !!!    CRASH: DataNode dn-1 killed
+[t=  27.8s] >>>    snapshot read back after the crash in 2.4 ms (1 replica failover); content identical: True; state hash 9b0a1b9047dcb0f2
+[t=  30.3s] +++    NameNode declared dn-1 dead after 2.46 s; re-replication complete after 2.46 s (6 chunks copied)
+[t=  37.8s] >>> == consistency checks
+[t=  37.8s]          Raft replicas: state hash IDENTICAL on 3 replicas (orch-o1:9b0a1b90@29, orch-o2:9b0a1b90@29, orch-o3:9b0a1b90@29)
+[t=  37.8s]          routes in the registry that disagree with the replicated allocation table: 0
+[t=  37.8s]          shared usage accounting (CAS): total 811, sum per gateway 811, sum per instance 811, tasks the clients saw succeed 811
+[t=  37.9s]          throughput 27.4 tasks/s, latency mean 22.074 ms (p95 56.88), jitter 1.135 ms, loss 46.184 %, telemetry delay None ms (None)
+[t=  38.5s]       results in /home/claude/shiku03/distributed-telecom-resource-management-system/Milestone12/results/m12/scenario-baseline-logbus-seed42/ (scenario.json, summary.md, timeline.txt, tasks.json, logs/)

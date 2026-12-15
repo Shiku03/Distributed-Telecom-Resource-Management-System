@@ -1,0 +1,73 @@
+[t=   0.0s] >>>  Kafka at 127.0.0.1:29092; topics telecom.node.telemetry, telecom.control.events (3 partitions each)
+[t=   0.0s]       deleted topics telecom.node.telemetry, telecom.control.events (fresh start)
+[t=   2.4s] SITE edge-A: replayed 0 control events in 24 ms -> hosting ['S01', 'S02']
+[t=   2.4s] SITE edge-A: publishing telemetry every 500 ms to telecom.node.telemetry partition 0 (key 'edge-A')
+[t=   2.4s]   +   first telemetry from edge-A (edge) on partition 0: 2 sessions
+[t=   2.5s] SITE cloud-1: replayed 0 control events in 19 ms -> hosting ['S08', 'S09', 'S10', 'S11', 'S12']
+[t=   2.5s] SITE core-1: replayed 0 control events in 15 ms -> hosting ['S05', 'S06', 'S07']
+[t=   2.5s] SITE cloud-1: publishing telemetry every 500 ms to telecom.node.telemetry partition 1 (key 'cloud-1')
+[t=   2.5s] SITE edge-B: replayed 0 control events in 19 ms -> hosting ['S03', 'S04']
+[t=   2.5s]   +   first telemetry from cloud-1 (cloud) on partition 1: 5 sessions
+[t=   2.5s] SITE edge-B: publishing telemetry every 500 ms to telecom.node.telemetry partition 0 (key 'edge-B')
+[t=   2.5s] SITE core-1: publishing telemetry every 500 ms to telecom.node.telemetry partition 0 (key 'core-1')
+[t=   2.5s]   +   first telemetry from edge-B (edge) on partition 0: 2 sessions
+[t=   2.5s]   +   first telemetry from core-1 (core) on partition 0: 3 sessions
+[t=   2.7s] >>>  all 4 sites visible to the monitor through Kafka
+[t=   3.7s] VIEW  edge-A[p0] ok      2 ses cpu  56% age  0.3s | edge-B[p0] ok      2 ses cpu  49% age  0.2s | core-1[p0] ok      3 ses cpu  39% age  0.2s | cloud-1[p1] ok      5 ses cpu  32% age  0.2s
+[t=   4.7s] VIEW  edge-A[p0] ok      2 ses cpu  51% age  0.3s | edge-B[p0] ok      2 ses cpu  46% age  0.2s | core-1[p0] ok      3 ses cpu  35% age  0.2s | cloud-1[p1] ok      5 ses cpu  37% age  0.2s
+[t=   5.7s] VIEW  edge-A[p0] ok      2 ses cpu  45% age  0.3s | edge-B[p0] ok      2 ses cpu  50% age  0.2s | core-1[p0] ok      3 ses cpu  33% age  0.2s | cloud-1[p1] ok      5 ses cpu  35% age  0.2s
+[t=   6.7s] VIEW  edge-A[p0] ok      2 ses cpu  47% age  0.3s | edge-B[p0] ok      2 ses cpu  52% age  0.2s | core-1[p0] ok      3 ses cpu  37% age  0.2s | cloud-1[p1] ok      5 ses cpu  36% age  0.2s
+[t=   7.7s] VIEW  edge-A[p0] ok      2 ses cpu  52% age  0.3s | edge-B[p0] ok      2 ses cpu  48% age  0.2s | core-1[p0] ok      3 ses cpu  34% age  0.2s | cloud-1[p1] ok      5 ses cpu  36% age  0.2s
+[t=   8.7s] VIEW  edge-A[p0] ok      2 ses cpu  46% age  0.3s | edge-B[p0] ok      2 ses cpu  48% age  0.2s | core-1[p0] ok      3 ses cpu  39% age  0.1s | cloud-1[p1] ok      5 ses cpu  35% age  0.2s
+[t=   9.7s] VIEW  edge-A[p0] ok      2 ses cpu  45% age  0.3s | edge-B[p0] ok      2 ses cpu  49% age  0.1s | core-1[p0] ok      3 ses cpu  37% age  0.1s | cloud-1[p1] ok      5 ses cpu  38% age  0.2s
+[t=  10.7s] VIEW  edge-A[p0] ok      2 ses cpu  54% age  0.2s | edge-B[p0] ok      2 ses cpu  45% age  0.1s | core-1[p0] ok      3 ses cpu  34% age  0.1s | cloud-1[p1] ok      5 ses cpu  37% age  0.2s
+[t=  10.7s]  !!!  CRASH: kill -9 cloud-1 (it stops publishing; no goodbye message)
+[t=  12.1s]  >>>  DETECTED: no telemetry from cloud-1 for 1.58 s (> 3 x 500 ms) -> site FAILED; its 5 sessions from its last telemetry: ['S08', 'S09', 'S10', 'S11', 'S12']
+[t=  12.1s]  >>>  MOVE S09 (Transcoder, 3000 mc) cloud-1 -> core-1 [control partition 0 offset 0]
+[t=  12.1s]  >>>  MOVE S10 (Transcoder, 3000 mc) cloud-1 -> core-1 [control partition 0 offset 1]
+[t=  12.1s]  >>>  MOVE S08 (IMS-CSCF, 1000 mc) cloud-1 -> core-1 [control partition 0 offset 2]
+[t=  12.1s]  >>>  MOVE S12 (IMS-CSCF, 1000 mc) cloud-1 -> edge-A [control partition 0 offset 3]
+[t=  12.1s]  >>>  MOVE S11 (IoT-GW, 500 mc) cloud-1 -> core-1 [control partition 0 offset 4]
+[t=  12.1s] SITE core-1: adopted S09 (Transcoder) [control partition 0 offset 0]
+[t=  12.2s] SITE core-1: adopted S10 (Transcoder) [control partition 0 offset 1]
+[t=  12.2s] SITE core-1: adopted S08 (IMS-CSCF) [control partition 0 offset 2]
+[t=  12.2s] SITE core-1: adopted S11 (IoT-GW) [control partition 0 offset 4]
+[t=  12.2s] SITE edge-A: adopted S12 (IMS-CSCF) [control partition 0 offset 3]
+[t=  12.5s]  +++  S12 running on edge-A: restored 0.40 s after detection (confirmed by edge-A's own telemetry)
+[t=  12.6s]  +++  S09 running on core-1: restored 0.51 s after detection (confirmed by core-1's own telemetry)
+[t=  12.6s]  +++  S10 running on core-1: restored 0.51 s after detection (confirmed by core-1's own telemetry)
+[t=  12.6s]  +++  S08 running on core-1: restored 0.51 s after detection (confirmed by core-1's own telemetry)
+[t=  12.6s]  +++  S11 running on core-1: restored 0.51 s after detection (confirmed by core-1's own telemetry)
+[t=  13.7s] VIEW  edge-A[p0] ok      3 ses cpu  69% age  0.2s | edge-B[p0] ok      2 ses cpu  52% age  0.1s | core-1[p0] ok      7 ses cpu  95% age  0.1s | cloud-1[p1] FAILED  5 ses cpu  37% age  3.2s
+[t=  14.7s] VIEW  edge-A[p0] ok      3 ses cpu  72% age  0.2s | edge-B[p0] ok      2 ses cpu  54% age  0.1s | core-1[p0] ok      7 ses cpu 100% age  0.1s | cloud-1[p1] FAILED  5 ses cpu  37% age  4.2s
+[t=  15.7s] VIEW  edge-A[p0] ok      3 ses cpu  73% age  0.2s | edge-B[p0] ok      2 ses cpu  48% age  0.1s | core-1[p0] ok      7 ses cpu  98% age  0.1s | cloud-1[p1] FAILED  5 ses cpu  37% age  5.2s
+[t=  16.7s] VIEW  edge-A[p0] ok      3 ses cpu  69% age  0.2s | edge-B[p0] ok      2 ses cpu  51% age  0.1s | core-1[p0] ok      7 ses cpu  96% age  0.1s | cloud-1[p1] FAILED  5 ses cpu  37% age  6.2s
+[t=  17.7s] VIEW  edge-A[p0] ok      3 ses cpu  78% age  0.2s | edge-B[p0] ok      2 ses cpu  50% age  0.1s | core-1[p0] ok      7 ses cpu  95% age  0.1s | cloud-1[p1] FAILED  5 ses cpu  37% age  7.2s
+[t=  18.7s] VIEW  edge-A[p0] ok      3 ses cpu  68% age  0.2s | edge-B[p0] ok      2 ses cpu  48% age  0.1s | core-1[p0] ok      7 ses cpu 100% age  0.1s | cloud-1[p1] FAILED  5 ses cpu  37% age  8.2s
+[t=  19.7s] VIEW  edge-A[p0] ok      3 ses cpu  82% age  0.2s | edge-B[p0] ok      2 ses cpu  45% age  0.1s | core-1[p0] ok      7 ses cpu  89% age  0.1s | cloud-1[p1] FAILED  5 ses cpu  37% age  9.2s
+[t=  20.7s] VIEW  edge-A[p0] ok      3 ses cpu  76% age  0.2s | edge-B[p0] ok      2 ses cpu  49% age  0.1s | core-1[p0] ok      7 ses cpu  90% age  0.1s | cloud-1[p1] FAILED  5 ses cpu  37% age 10.2s
+[t=  20.7s]  +++  REPAIR: restart cloud-1; it rebuilds its state by replaying telecom.control.events from offset 0
+[t=  20.9s] SITE cloud-1: replayed 6 control events in 68 ms -> hosting []
+[t=  20.9s] SITE cloud-1: publishing telemetry every 500 ms to telecom.node.telemetry partition 1 (key 'cloud-1')
+[t=  20.9s]  +++  cloud-1 is back (new incarnation, telemetry resumed); hosting []
+[t=  22.0s] VIEW  edge-A[p0] ok      3 ses cpu  74% age  0.5s | edge-B[p0] ok      2 ses cpu  49% age  0.4s | core-1[p0] ok      7 ses cpu  90% age  0.4s | cloud-1[p1] ok      0 ses cpu   0% age  0.1s
+[t=  23.0s] VIEW  edge-A[p0] ok      3 ses cpu  78% age  0.5s | edge-B[p0] ok      2 ses cpu  49% age  0.4s | core-1[p0] ok      7 ses cpu 100% age  0.4s | cloud-1[p1] ok      0 ses cpu   0% age  0.1s
+[t=  24.0s] VIEW  edge-A[p0] ok      3 ses cpu  77% age  0.5s | edge-B[p0] ok      2 ses cpu  44% age  0.4s | core-1[p0] ok      7 ses cpu 100% age  0.4s | cloud-1[p1] ok      0 ses cpu   1% age  0.1s
+[t=  25.0s] VIEW  edge-A[p0] ok      3 ses cpu  80% age  0.5s | edge-B[p0] ok      2 ses cpu  47% age  0.4s | core-1[p0] ok      7 ses cpu 100% age  0.4s | cloud-1[p1] ok      0 ses cpu   0% age  0.1s
+[t=  26.7s] AUDIT AUDIT: read 162 telemetry records and 7 control events from offset 0 in 0.14 s
+[t=  26.7s] AUDIT   cloud-1  partition 1    26 records  2 incarnation(s)  over 22.5 s
+[t=  26.7s] AUDIT   core-1   partition 0    45 records  1 incarnation(s)  over 22.1 s
+[t=  26.7s] AUDIT   edge-A   partition 0    46 records  1 incarnation(s)  over 22.6 s
+[t=  26.7s] AUDIT   edge-B   partition 0    45 records  1 incarnation(s)  over 22.1 s
+[t=  26.7s] AUDIT   control [1:0] SITE_FAILED    site=cloud-1
+[t=  26.7s] AUDIT   control [0:0] MOVE           sid=S09 service=Transcoder src=cloud-1 dst=core-1
+[t=  26.7s] AUDIT   control [0:1] MOVE           sid=S10 service=Transcoder src=cloud-1 dst=core-1
+[t=  26.7s] AUDIT   control [0:2] MOVE           sid=S08 service=IMS-CSCF src=cloud-1 dst=core-1
+[t=  26.7s] AUDIT   control [0:3] MOVE           sid=S12 service=IMS-CSCF src=cloud-1 dst=edge-A
+[t=  26.7s] AUDIT   control [0:4] MOVE           sid=S11 service=IoT-GW src=cloud-1 dst=core-1
+[t=  26.7s] AUDIT   control [1:1] SITE_RECOVERED site=cloud-1
+[t=  26.7s] AUDIT   placement rebuilt from the log: edge-A   ['S01', 'S02', 'S12']   matches its last telemetry: True
+[t=  26.7s] AUDIT   placement rebuilt from the log: edge-B   ['S03', 'S04']   matches its last telemetry: True
+[t=  26.7s] AUDIT   placement rebuilt from the log: core-1   ['S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'S11']   matches its last telemetry: True
+[t=  26.7s] AUDIT   placement rebuilt from the log: cloud-1  []   matches its last telemetry: True
+[t=  26.7s] DONE  crash -> detected 1.414 s; 5/5 sessions restored, crash -> running 1.898 s mean; telemetry delay 34.67 ms mean; results in /tmp/kd3

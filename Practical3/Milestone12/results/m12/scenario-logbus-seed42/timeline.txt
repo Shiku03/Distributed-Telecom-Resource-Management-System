@@ -1,0 +1,40 @@
+[t=   0.0s]       mode: proposed (S12)
+[t=   0.0s]       starting 17 services as separate OS processes (telemetry bus: stand-in log broker)
+[t=   1.2s] >>> == M10 naming: every service registered by name in the registry
+[t=   1.2s]          datanode : dn-1, dn-2, dn-3
+[t=   1.2s]          gateway  : gw-A, gw-B
+[t=   1.2s]          service  : bus, namenode, orch-o1, orch-o2, orch-o3, statestore, telemetry
+[t=   1.2s]          site     : cloud-1, core-1, edge-A, edge-B
+[t=   1.3s]          name resolution: 300 lookups, mean 0.317 ms, p95 0.464 ms
+[t=   1.3s] >>> == M4 coordination: Raft leader orch-o1 (term 1) of orch-o1, orch-o2, orch-o3
+[t=   1.9s]          leader receives telemetry from ['cloud-1', 'core-1', 'edge-A', 'edge-B'] via logbus
+[t=   1.9s] >>> == M5 distributed transaction: 2-site service chain with two-phase commit
+[t=   1.9s]          chain T00001: COMMITTED across edge-A + core-1 in 4.6 ms
+[t=   4.4s] >>> == M6 deadlock: two chains lock edge-A and edge-B in opposite order
+[t=   4.9s]          T1 COMMITTED (-), T2 ABORTED (deadlock_victim); deadlocks detected 1, victims 1, both answered after 551 ms
+[t=   6.4s] >>> == M1-M3 processing: admitting 12 service instances through the edge gateways
+[t=   6.5s]          cloud-1  S00003:Transcoder, S00004:IoT-GW, S00006:IMS-CSCF, S00007:Transcoder, S00008:IoT-GW, S00010:IMS-CSCF, S00011:Transcoder, S00012:IoT-GW
+[t=   6.5s]          core-1   S00005:UPF
+[t=   6.5s]          edge-A   S00001:vRAN-DU, S00009:UPF
+[t=   6.5s]          edge-B   S00002:vRAN-DU
+[t=   6.5s]          traffic started: 12 flows x 5.0/s (Poisson), 256 KB per task
+[t=  14.5s] >>> == M7 fault tolerance + Kafka telemetry: crash site cloud-1 (8 instances)
+[t=  14.5s] !!!    CRASH: cloud-1 killed (SIGKILL, no clean shutdown)
+[t=  15.9s] >>>    DETECTED by orch-o1: no telemetry from cloud-1 for 3 x 500 ms
+[t=  15.9s] >>>    FAILOVER: 8 instances moved, 0 lost (no feasible site in their latency budget), 26 ms
+[t=  19.9s] +++    service restored for 8/8 instances; MTTR mean 1.57 s; errors seen by users 0 of 151 tasks
+[t=  19.9s] +++    REPAIR: restarting cloud-1
+[t=  20.7s] +++    cloud-1 telemetry resumed 0.82 s after restart; site usable again
+[t=  22.7s] >>> == M4 leader crash: kill Raft leader orch-o1 (term 1)
+[t=  22.7s] !!!    CRASH: orch-o1 killed
+[t=  23.3s] >>>    NEW LEADER orch-o2 (term 2) after 0.40 s; admission sent during the election: ACCEPTED after 514 ms
+[t=  26.3s] >>> == M12 distributed storage: allocation snapshots in the DFS (R = 2)
+[t=  26.3s]          8 snapshots written; latest /telerm/snapshots/alloc-t002-o2-00001.json on dn-1, dn-3
+[t=  26.3s] !!!    CRASH: DataNode dn-1 killed
+[t=  26.3s] >>>    snapshot read back after the crash in 1.8 ms (1 replica failover); content identical: True; state hash 26fafedea9c35c7c
+[t=  29.3s] +++    NameNode declared dn-1 dead after 3.06 s; re-replication complete after 3.06 s (6 chunks copied)
+[t=  36.6s] >>> == consistency checks
+[t=  36.6s]          Raft replicas: state hash IDENTICAL on 3 replicas (orch-o1:26fafede@37, orch-o2:26fafede@37, orch-o3:26fafede@37)
+[t=  36.6s]          routes in the registry that disagree with the replicated allocation table: 0
+[t=  36.6s]          shared usage accounting (CAS): total 1469, sum per gateway 1469, sum per instance 1469, tasks the clients saw succeed 1469
+[t=  36.6s]          throughput 53.3 tasks/s, latency mean 25.639 ms (p95 56.535), jitter 16.958 ms, loss 0.0 %, telemetry delay 54.695 ms (logbus)

@@ -1,0 +1,66 @@
+[  0.00s] telemetry bus: in-memory (Kafka-semantics stand-in)
+[  0.03s] started: 3 node agents, DSM at ('127.0.0.1', 38753), NameNode at ('127.0.0.1', 39429), DataNodes dn0-dn2 (R=2)
+[  8.01s] INJECT: crash node edge-1
+[  9.06s] edge-1 suspected dead: no telemetry for > 1.5s
+[  9.06s] failover from edge-1: 7 sessions re-placed, 0 lost
+[ 14.01s] RECOVER: edge-1 restarted (empty)
+[ 14.07s] edge-1 telemetry resumed
+[ 16.02s] INJECT: crash DataNode dn1
+[ 18.00s] READ all snapshots after DN failure: {'snapshots_checked': 5, 'read_and_verified': 5, 'failed': [], 'replica_failovers': 2}
+[ 18.84s] snapshot 6 failed: store to ('127.0.0.1', 42817) failed: [Errno 111] Connection refused
+[ 24.02s] DFS status: {'alive': ['dn0', 'dn2'], 'dead': ['dn1'], 'chunks': 12, 'under_replicated': 0, 'repairs': 6}
+{
+  "bus_backend": "in-memory (Kafka-semantics stand-in)",
+  "placed": 50,
+  "rejected": 0,
+  "departed": 39,
+  "active_at_end": 11,
+  "failover_events": [
+    {
+      "node": "edge-1",
+      "t": 9.06,
+      "moved": 7,
+      "lost": 0
+    }
+  ],
+  "failure_detection_latency_s": 1.05,
+  "node_reconciliation_mismatches": 0,
+  "stale_reservations_released": 0,
+  "state_store_vs_ledger_mismatches": 0,
+  "dfs_snapshots_ok": 8,
+  "dfs_snapshots_failed": 1,
+  "dfs_snapshot_failures": [
+    [
+      6,
+      "store to ('127.0.0.1', 42817) failed: [Errno 111] Connection refused"
+    ]
+  ],
+  "dfs_read_check": {
+    "snapshots_checked": 5,
+    "read_and_verified": 5,
+    "failed": [],
+    "replica_failovers": 2
+  },
+  "namenode": {
+    "alive": [
+      "dn0",
+      "dn2"
+    ],
+    "dead": [
+      "dn1"
+    ],
+    "chunks": 16,
+    "under_replicated": 0,
+    "repairs": 6
+  },
+  "dsm_rpc_calls": 192,
+  "dsm_cas_attempts": 96,
+  "node_rpc_calls": {
+    "edge-1": 41,
+    "edge-2": 52,
+    "core-1": 45
+  },
+  "telemetry_published": 177,
+  "telemetry_consumed": 168
+}
+Exception in thread Thread-80:
